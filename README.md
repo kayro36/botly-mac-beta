@@ -2,16 +2,18 @@
 
 A local workspace for trying creator conversations, testing media selection and replaying model mistakes with fictional adults.
 
-**[Download Botly 0.7.0 beta for Mac](https://github.com/kayro36/botly-mac-beta/releases/download/v0.7.0-beta.1/Botly-Mac.zip)** · [Release and checksum](https://github.com/kayro36/botly-mac-beta/releases/tag/v0.7.0-beta.1)
+**[Download Botly 0.8.0 beta for Mac](https://github.com/kayro36/botly-mac-beta/releases/download/v0.8.0-beta.1/Botly-Mac.zip)** · [Release and checksum](https://github.com/kayro36/botly-mac-beta/releases/tag/v0.8.0-beta.1)
 
 Apple Silicon · macOS 13.5 or later · Chrome or your default browser
 
 **Installation limitation**  
 This build has an ad hoc signature. It has no Apple Developer ID signature or notarization. Gatekeeper can block downloaded copies. Keep macOS protections enabled. Users who require a verified installer should wait for a notarized release.
 
-## What changed in 0.7
+## What changed in 0.8
 
-Botly uses more of the conversation before replying. It can pick up a joke, remember a corrected name, ease off when a fan changes the subject and keep a price out of casual chat. With MLX, a memory fallback looks for the fan’s own words about everyday topics in their five most recent messages since the last reset. This can still select the wrong phrase. Catalog facts, purchase checks and delivery history stay separate.
+With [the optional 9B model](MLX.md), Botly can follow a thread about everyday life, pick up a joke and use a correction in the next reply. Try “i like it when you get a little bossy” and “give me an order then”. An invitation to flirt should stay in the conversation. Only a clear request for a photo can lead to a locked attachment. A price question gets a direct answer.
+
+Typing “forget everything” cuts off earlier context for future replies. It leaves the transcript, delivery history, purchase limits and opt-outs on disk. Repeat checks now include mirrored, rotated and recompressed versions of photos. Matching is approximate.
 
 ## Try one conversation
 
@@ -41,7 +43,21 @@ In Playground, click **Rewrite** on an eligible chat reply. Save your version as
 
 ## Inspect the models
 
-Open **Training** to inspect two blind app comparisons. The same fictional conversations went to Botly 0.6, a development version of 0.7 and Qwen3 4B. An AI reviewer graded the shuffled replies before the final fixes.
+Open **Training** to compare shuffled replies to 104 new fictional adult conversations. An AI reviewer graded each answer from zero to two. Scores show the versions tested before follow-up fixes. A dash means the engine was absent.
+
+| Chats | Botly 0.7 | Botly 11 in app | Botly 9B | Direct Qwen3 4B | Direct Qwen3.5 9B |
+| --- | --- | --- | --- | --- | --- |
+| First 36 | 15/72 | 19/72 | — | 33/72 | — |
+| Next 36 | 18/72 | 15/72 | 29/72 | 27/72 | — |
+| Final 32 | 16/64 | 22/64 | 27/64 | 29/64 | 33/64 |
+
+Botly 9B combines Qwen3.5 9B with thread memory and rules. Across 68 shared chats it scored 56/136 against 34/136 for Botly 0.7. Each had three flagged replies. Direct Qwen3 4B also scored 56/136 and had 18 flagged replies. Direct Qwen3.5 9B led on the last round, with three flags against one for Botly 9B.
+
+We trained LoRA 11 separately on 229 fictional examples, including 60 corrections. On the first two rounds that adapter alone scored 24/72 and 22/72. It remains experimental. New workspaces prefer Botly 9B when installed and verified. Existing workspaces can select it in **Playground → Engine** and **Settings**.
+
+### Earlier comparisons
+
+Training also includes two earlier blind app comparisons. The same fictional conversations went to Botly 0.6, a development version of 0.7 and Qwen3 4B. An AI reviewer graded the shuffled replies before the final fixes.
 
 | App test | 0.6 | 0.7 before review | Qwen3 4B |
 | --- | --- | --- | --- |
@@ -61,9 +77,9 @@ The model trials below compare 816 raw replies across 272 fictional chats. Expan
 | Everyday conversation, 48 cases | LoRA 05 · 41/96 | LoRA 04 · 35/96 | 42/96 |
 | Context and callbacks, 48 cases | LoRA 06 · 33/96 | LoRA 04 · 40/96 | 42/96 |
 
-LoRA 10 trained on 331 fictional examples, including 87 new corrections. It lost to both comparison models on 48 new chats with identical prompts. It remains available for inspection as evidence. LoRA 05 remains active by default with MLX. LoRA 09 used a different prompt format from 05 in the 44-case trial. Try 08 or 09 from **Engine** with MLX installed.
+LoRA 10 trained on 331 fictional examples, including 87 new corrections. It lost to both comparison models on 48 new chats with identical prompts. It remains available for inspection as evidence. LoRA 05 is the default with the 4B installation alone. LoRA 09 used a different prompt format from 05 in the 44-case trial. Try 08 or 09 from **Engine** with MLX installed.
 
-LoRA 05 was trained on 116 fictional examples with six additional rehearsal updates. It missed nine replies on the 36-case check. It is the default for open chat in new workspaces with verified MLX, including edited vaults. The Inbox can use it for Warm, Playful and Bold voices. Change the inbox engine in **Settings**. Select it in **Engine** on existing installations. LoRA 04 checks named purchases on the original demo catalog. Custom sets use verified details and delivery checks. LoRA 06 remains a trial. The conversation labels distinguish model replies, rules and vault actions.
+LoRA 05 was trained on 116 fictional examples with six additional rehearsal updates. It missed nine replies on the 36-case check. The Inbox can use it for Warm, Playful and Bold voices. Change the inbox engine in **Settings**. Select it in **Engine** on existing installations. LoRA 04 checks named purchases on the original demo catalog. Custom sets use verified details and delivery checks. LoRA 06 remains a trial. The conversation labels distinguish model replies, rules and vault actions.
 
 ## What runs
 

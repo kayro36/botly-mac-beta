@@ -89,3 +89,24 @@ At startup Botly checks the Python version, package metadata and all eleven mode
 In Training, open the decision review form. Submit a fictional case with the correct action. A model error can trigger a candidate training job. Inspect its checks before drawing conclusions. Replaying the same corrections measures repair on those examples. Use new held-out conversations to test generalization.
 
 The local workspace, queue and candidates stay under `~/Library/Application Support/Botly`. They are unencrypted. Keep real messages and credentials out of this beta. To disable the add-on without losing it, quit Botly, rename the MLX folder and reopen Botly.
+
+## Optional Botly 9B installation
+
+Complete the steps above first. Botly 9B runs the text model from [Qwen3.5 9B in MLX format](https://huggingface.co/mlx-community/Qwen3.5-9B-4bit/tree/8b2b98c00a6b4d291155e4890773ca8f769aee53). This additional download is about 6 GB. The script needs 7 GB free and the test Mac had 24 GB of unified memory. Botly keeps the 4B model for named catalog checks, personal coaching and other voices.
+
+Quit Botly, adjust the app path if needed, then run this in Terminal.
+
+```sh
+(
+  set -eu
+  APP="/Applications/Botly.app"
+  ROOT="$HOME/Library/Application Support/Botly/MLX"
+  TRAIN="$APP/Contents/Resources/Studio/training"
+  "$ROOT/.venv/bin/python" -I -B "$TRAIN/loop/install9.py"
+  HF_HUB_OFFLINE=1 "$ROOT/.venv/bin/python" -I -B "$TRAIN/loop/wide.py" "$ROOT/q9" < /dev/null
+)
+```
+
+The installer downloads the pinned files to a temporary folder and verifies each SHA-256 checksum before moving them to q9. It leaves existing installations untouched. The final command verifies the files again and loads the model offline. Expect a line containing `ready`. The first reply can take longer while the model loads.
+
+Open **Playground → Engine → Botly 9B**. Choose **Settings → Use Botly 9B** for the fictional Inbox. **Botly 11** is a separate experimental adapter for the original 4B model. A personal voice trained from your rewrites applies only to LoRA 05. The app uses separate rules for privacy, identity, payments, media and stop requests.
