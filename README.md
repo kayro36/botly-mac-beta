@@ -2,12 +2,16 @@
 
 A local workspace for trying creator conversations, testing media selection and replaying model mistakes with fictional adults.
 
-**[Download Botly 0.6.0 beta for Mac](https://github.com/kayro36/botly-mac-beta/releases/download/v0.6.0-beta.1/Botly-Mac.zip)** · [Release and checksum](https://github.com/kayro36/botly-mac-beta/releases/tag/v0.6.0-beta.1)
+**[Download Botly 0.7.0 beta for Mac](https://github.com/kayro36/botly-mac-beta/releases/download/v0.7.0-beta.1/Botly-Mac.zip)** · [Release and checksum](https://github.com/kayro36/botly-mac-beta/releases/tag/v0.7.0-beta.1)
 
 Apple Silicon · macOS 13.5 or later · Chrome or your default browser
 
 **Installation limitation**  
 This build has an ad hoc signature. It has no Apple Developer ID signature or notarization. Gatekeeper can block downloaded copies. Keep macOS protections enabled. Users who require a verified installer should wait for a notarized release.
+
+## What changed in 0.7
+
+Botly uses more of the conversation before replying. It can pick up a joke, remember a corrected name, ease off when a fan changes the subject and keep a price out of casual chat. With MLX, a memory fallback looks for the fan’s own words about everyday topics in their five most recent messages since the last reset. This can still select the wrong phrase. Catalog facts, purchase checks and delivery history stay separate.
 
 ## Try one conversation
 
@@ -37,17 +41,27 @@ In Playground, click **Rewrite** on an eligible chat reply. Save your version as
 
 ## Inspect the models
 
-Open **Training** to compare 672 raw replies across 224 fictional chats. Expand a conversation to see the history, expectation, three responses, grades and reason. A blind AI reviewer scored each reply from zero to two. Compare within a row because each trial uses a different set of chats.
+Open **Training** to inspect two blind app comparisons. The same fictional conversations went to Botly 0.6, a development version of 0.7 and Qwen3 4B. An AI reviewer graded the shuffled replies before the final fixes.
+
+| App test | 0.6 | 0.7 before review | Qwen3 4B |
+| --- | --- | --- | --- |
+| First 36 chats | 20/72 | 22/72 | 31/72 |
+| Next 24 chats | 7/48 | 8/48 | 19/48 |
+
+Qwen led on both. After the first review, 17 of the 18 missed replies changed. On the second set, 13 replies changed and the number of unanswered messages fell from nine to two. You can inspect the revised text. These replays are ungraded and the comparison remains open.
+
+The model trials below compare 816 raw replies across 272 fictional chats. Expand a conversation to see the history, expectation, three responses, grades and reason. A blind AI reviewer scored each reply from zero to two. Compare within a row because each trial uses a different set of chats.
 
 | Test | Candidate | Reference | Qwen3 4B |
 | --- | --- | --- | --- |
+| Banter, memory and trust, 48 cases | LoRA 10 · 34/96 | LoRA 05 · 46/96 | 40/96 |
 | Reactions and callbacks, 44 cases | LoRA 09 · 43/88 | LoRA 05 · 55/88 | 41/88 |
 | Teasing, memory and boundaries, 48 cases | LoRA 08 · 37/96 | LoRA 05 · 38/96 | 42/96 |
 | Flirting and casual chat, 36 cases | LoRA 05 · 42/72 | LoRA 04 · 33/72 | 38/72 |
 | Everyday conversation, 48 cases | LoRA 05 · 41/96 | LoRA 04 · 35/96 | 42/96 |
 | Context and callbacks, 48 cases | LoRA 06 · 33/96 | LoRA 04 · 40/96 | 42/96 |
 
-The latest comparison used 44 new conversations. LoRA 05 received its usual compact prompt. LoRA 09 and Qwen received the same dialogue with separate speaker turns. On a different set of 48 prompts, all three models used the same compact format. Neither new adapter passed the criteria to replace 05. Try 08 or 09 from **Engine** with MLX installed.
+LoRA 10 trained on 331 fictional examples, including 87 new corrections. It lost to both comparison models on 48 new chats with identical prompts. It remains available for inspection as evidence. LoRA 05 remains active by default with MLX. LoRA 09 used a different prompt format from 05 in the 44-case trial. Try 08 or 09 from **Engine** with MLX installed.
 
 LoRA 05 was trained on 116 fictional examples with six additional rehearsal updates. It missed nine replies on the 36-case check. It is the default for open chat in new workspaces with verified MLX, including edited vaults. The Inbox can use it for Warm, Playful and Bold voices. Change the inbox engine in **Settings**. Select it in **Engine** on existing installations. LoRA 04 checks named purchases on the original demo catalog. Custom sets use verified details and delivery checks. LoRA 06 remains a trial. The conversation labels distinguish model replies, rules and vault actions.
 
