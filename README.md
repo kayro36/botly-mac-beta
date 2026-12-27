@@ -2,12 +2,22 @@
 
 A local workspace for trying creator conversations, testing media selection and replaying model mistakes with fictional adults.
 
-**[Download Botly 0.8.0 beta for Mac](https://github.com/kayro36/botly-mac-beta/releases/download/v0.8.0-beta.1/Botly-Mac.zip)** · [Release and checksum](https://github.com/kayro36/botly-mac-beta/releases/tag/v0.8.0-beta.1)
+**[Download Botly 0.9.0 beta for Mac](https://github.com/kayro36/botly-mac-beta/releases/download/v0.9.0-beta.1/Botly-Mac.zip)** · [Release and checksum](https://github.com/kayro36/botly-mac-beta/releases/tag/v0.9.0-beta.1)
 
 Apple Silicon · macOS 13.5 or later · Chrome or your default browser
 
 **Installation limitation**  
 This build has an ad hoc signature. It has no Apple Developer ID signature or notarization. Gatekeeper can block downloaded copies. Keep macOS protections enabled. Users who require a verified installer should wait for a notarized release.
+
+## What changed in 0.9
+
+**Creator profiles.** In Settings, choose a test creator. Enter short public answers about hobbies, music, food or pets. Set a caption style, choose whether to allow emoji, and decide how to handle photos. New creators start with **Hold for review**. Existing creators keep their previous behavior until you save a profile. **Chat only** blocks attachments. **Approved media only** still checks the request and previous deliveries. The optional 9B model also takes a chat style cue.
+
+**Returning fans.** In Inbox, choose **New chat** and expand **Returning fan or previous deliveries**. Use a fictional ID like `demo-42`. Review earlier deliveries and mark the history complete. Repeat the ID with a changed name to reopen the same creator’s thread. Unknown history blocks attachments. Review the history carefully because this beta has no live account import.
+
+**Background replies.** Botly saves queued Inbox turns locally. It can finish a reply with the dashboard closed while the Mac app is running, and resume pending work after a restart. A stop request cancels a pending reply. Replaying a delivery does not create a new test purchase.
+
+This release updates the app icon, navigation, chat bubbles and recording reports. The model weights are unchanged. The new checks use fictional conversations.
 
 ## What changed in 0.8
 
