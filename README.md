@@ -2,7 +2,7 @@
 
 A local workspace for trying creator conversations, testing media selection and replaying model mistakes with fictional adults.
 
-**[Download Botly 0.3.0 beta for Mac](https://github.com/kayro36/botly-mac-beta/releases/download/v0.3.0-beta.1/Botly-Mac.zip)** · [Release and checksum](https://github.com/kayro36/botly-mac-beta/releases/tag/v0.3.0-beta.1)
+**[Download Botly 0.4.0 beta for Mac](https://github.com/kayro36/botly-mac-beta/releases/download/v0.4.0-beta.1/Botly-Mac.zip)** · [Release and checksum](https://github.com/kayro36/botly-mac-beta/releases/tag/v0.4.0-beta.1)
 
 Apple Silicon · macOS 13.5 or later · Chrome or your default browser
 
@@ -17,6 +17,12 @@ This build has an ad hoc signature. It has no Apple Developer ID signature or no
 4. Type “lemme see”. The price appears on the unlock control. Use the test unlock to view the generated sample selfie. Start the next session and ask “whats my dogs name again?” or request the beach photo again. Open the original in **Delivery history**. Sent items stay blocked, including unpaid ones.
 5. Try **Save as test** to record the expected behavior. **Forget** resets conversational recall. The transcript, delivery history, boundaries and opt-outs remain on disk.
 
+## Try your own test photos
+
+In **Media vault**, choose **Add media** and select up to eight still photos, 2 MB each and 12 MB total. Choose a cover and click **Inspect cover locally** for Apple Vision suggestions. Inspect the photos yourself and confirm only details you have checked. The image reader sees the cover. A confirmed description helps the app connect “those sunglasses” with a specific set.
+
+Try the conversation in **Playground** or **Inbox**. Prices stay on the controls. A test unlock opens a gallery. Ask again after changing sessions to check that the same test fan can still see the original without receiving a second lock. The app checks for overlapping photos, even in another bundle. Matching resized images is approximate and can miss edits or flag similar pictures. Each sandbox keeps its own delivery history per creator and fan. The entire vault is accessible to the local operator.
+
 ## Inspect the models
 
 Open **Training** to compare 396 raw replies across 132 fictional chats. Expand a conversation to see the history, expectation, three responses, grades and reason. A blind AI reviewer scored each reply from zero to two. Compare within a row because each trial uses a different set of chats.
@@ -27,7 +33,7 @@ Open **Training** to compare 396 raw replies across 132 fictional chats. Expand 
 | Everyday conversation, 48 cases | LoRA 05 · 41/96 | 35/96 | 42/96 |
 | Context and callbacks, 48 cases | LoRA 06 · 33/96 | 40/96 | 42/96 |
 
-LoRA 05 was trained on 116 fictional examples with six additional rehearsal updates. It missed nine replies on the 36-case check. It is the default for open chat in new workspaces with MLX and the original demo catalog. Select it in **Engine** on existing installations. LoRA 04 handles named purchases. LoRA 06 remains a trial. The conversation labels distinguish model replies, rules and vault actions.
+LoRA 05 was trained on 116 fictional examples with six additional rehearsal updates. It missed nine replies on the 36-case check. It is the default for open chat in new workspaces with verified MLX, including edited vaults. The Inbox can use it for Warm, Playful and Bold voices. Change the inbox engine in **Settings**. Select it in **Engine** on existing installations. LoRA 04 checks named purchases on the original demo catalog. Custom sets use verified details and delivery checks. LoRA 06 remains a trial. The conversation labels distinguish model replies, rules and vault actions.
 
 ## What runs
 

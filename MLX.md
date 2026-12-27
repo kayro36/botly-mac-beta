@@ -68,7 +68,7 @@ Each file should report `OK`. The final command loads the same local service and
 
 ## Check the active engine
 
-Reopen Botly and select **Luna Hart** in **Playground**. Choose **Botly LoRA 05** in **Engine** for conversation. **LoRA 06** is a trial. **Botly LoRA 04** is available for comparison and checks explicit purchases. The saved chat settings use Luna’s original three approved items. Other creators and modified catalogs use the local rules or another available engine. The selected engine may persist across restarts. Some replies, including greetings and boundaries, still use voice rules.
+Reopen Botly and select **Luna Hart** in **Playground**. Choose **Botly LoRA 05** in **Engine** for conversation. **LoRA 06** is a trial. **Botly LoRA 04** is available for comparison and checks explicit purchases. LoRA 05 can draft social replies with an edited vault in Playground and in the fictional Inbox. Use Settings to switch the inbox back to rules. Classic voice and custom wording keep their own responses. Only the original demo catalog supports LoRA 04 purchase verification and automatic correction jobs. The selected engine may persist across restarts. Some replies, including greetings and boundaries, still use voice rules.
 
 At startup Botly checks the Python version, package metadata and all eleven model file checksums. It does not load the model during that check. The final Terminal command above separately tests loading the model and adapter. The first model reply can take longer while the weights load.
 
