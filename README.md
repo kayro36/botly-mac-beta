@@ -2,7 +2,7 @@
 
 A local workspace for trying creator conversations, testing media selection and replaying model mistakes with fictional adults.
 
-**[Download Botly 0.5.0 beta for Mac](https://github.com/kayro36/botly-mac-beta/releases/download/v0.5.0-beta.1/Botly-Mac.zip)** · [Release and checksum](https://github.com/kayro36/botly-mac-beta/releases/tag/v0.5.0-beta.1)
+**[Download Botly 0.6.0 beta for Mac](https://github.com/kayro36/botly-mac-beta/releases/download/v0.6.0-beta.1/Botly-Mac.zip)** · [Release and checksum](https://github.com/kayro36/botly-mac-beta/releases/tag/v0.6.0-beta.1)
 
 Apple Silicon · macOS 13.5 or later · Chrome or your default browser
 
@@ -16,6 +16,14 @@ This build has an ad hoc signature. It has no Apple Developer ID signature or no
 3. Try “i was gonna behave tonight”, “terrible 😂”, “that white dress is dangerous 😏” and “u got any more from then?”. Botly can follow the reference to the white dress. A compliment alone does not attach anything.
 4. Type “lemme see”. The price appears on the unlock control. Use the test unlock to view the generated sample selfie. Start the next session and ask “whats my dogs name again?” or request the beach photo again. Open the original in **Delivery history**. Sent items stay blocked, including unpaid ones.
 5. Try **Save as test** to record the expected behavior. **Forget** resets conversational recall. The transcript, delivery history, boundaries and opt-outs remain on disk.
+
+## Record a conversation in Chrome
+
+Open **Browser runs** and choose **Photo sale** or **Inbox sale**. Click **Run & record**. Google Chrome must be installed in Applications. Botly opens a fresh background profile and records the test tab. Each run starts in an isolated copy of the fictional workspace with the stock photo and the default voice. Personal training examples and vault uploads stay in your main workspace.
+
+The photo test asks about the price, verifies a separate quote and requests the photo. The inbox test also replays the receipt twice to check earnings. Both tests check what happens when the fan asks again, reloads the conversation, mentions a remembered detail and opts out. Click a step to jump to that moment or download the MP4. Failed checks stay open until a completed rerun passes them. Deleting a run removes its movie and report and recalculates the check history.
+
+A test can catch an extra offer or price without knowing whether a joke landed. Use **Rewrite** to correct the wording. Browser runs do not train on recordings or change the active model.
 
 ## Try your own test photos
 
