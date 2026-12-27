@@ -68,7 +68,7 @@ Each file should report `OK`. The final command loads the same local service and
 
 ## Check the active engine
 
-Reopen Botly and select **Luna Hart** in **Playground**. Choose **Botly LoRA 05** in **Engine** for conversation. **LoRA 06** is a trial. **Botly LoRA 04** is available for comparison and checks explicit purchases. LoRA 05 can draft social replies with an edited vault in Playground and in the fictional Inbox. Use Settings to switch the inbox back to rules. Classic voice and custom wording keep their own responses. Only the original demo catalog supports LoRA 04 purchase verification and automatic correction jobs. The selected engine may persist across restarts. Some replies, including greetings and boundaries, still use voice rules.
+Reopen Botly and select **Luna Hart** in **Playground**. Choose **Botly LoRA 05** in **Engine** for conversation. **LoRA 06**, **LoRA 08** and **LoRA 09** are trials. **Botly LoRA 04** is available for comparison and checks explicit purchases. LoRA 05 can draft social replies with an edited vault in Playground and in the fictional Inbox. Use Settings to switch the inbox back to rules. Classic voice and custom wording keep their own responses. Only the original demo catalog supports LoRA 04 purchase verification and automatic correction jobs. The selected engine may persist across restarts. Some replies, including greetings and boundaries, still use voice rules.
 
 At startup Botly checks the Python version, package metadata and all eleven model file checksums. It does not load the model during that check. The final Terminal command above separately tests loading the model and adapter. The first model reply can take longer while the weights load.
 
@@ -76,6 +76,13 @@ At startup Botly checks the Python version, package metadata and all eleven mode
 * **Missing package or file** — Quit Botly and repeat the installation block. Existing valid downloads can be reused.
 * **Wrong checksum** — Stop and verify the pinned revision. Rename the incomplete model folder, then repeat the download and checks before starting Botly.
 * **Verification timeout** — Keep the model on local storage. Quit Botly and retry after any file transfers finish.
+
+## Personalize one creator
+
+1. Start a new fictional chat in Playground and try “my dog just stole my spot on the couch”. Open **Rewrite** on an eligible reply. Check the visible conversation and enter the line you prefer.
+2. Leave **Train on this rewrite** off for a test-only case. Turn it on to start a local fit. Botly uses this creator’s opted-in rewrites, current creator limits and separate fictional practice examples. Keep the Mac app open. You can close the browser.
+3. Review **Training** for both the raw comparisons and four unrelated prompts. A lower loss indicates a closer fit to training replies. Inspect new answers before accepting the model. Some updates can harm other conversations.
+4. Eligible candidates have a **Use this voice** button. It replaces conversational LoRA 05 for this creator in Playground and the fictional Inbox. Select **Use original LoRA 05** to return to the bundled model. Starting a new fit replaces your prior candidate. Removing an example clears this creator’s fitted model and comparison. The original chat remains on disk.
 
 ## Use the correction queue
 
