@@ -2,12 +2,22 @@
 
 A local workspace for trying creator conversations, testing media selection and replaying model mistakes with fictional adults.
 
-**[Download Botly 0.9.0 beta for Mac](https://github.com/kayro36/botly-mac-beta/releases/download/v0.9.0-beta.1/Botly-Mac.zip)** · [Release and checksum](https://github.com/kayro36/botly-mac-beta/releases/tag/v0.9.0-beta.1)
+**[Download Botly 0.10.0 beta for Mac](https://github.com/kayro36/botly-mac-beta/releases/download/v0.10.0-beta.1/Botly-Mac.zip)** · [Release and checksum](https://github.com/kayro36/botly-mac-beta/releases/tag/v0.10.0-beta.1)
 
 Apple Silicon · macOS 13.5 or later · Chrome or your default browser
 
 **Installation limitation**  
 This build has an ad hoc signature. It has no Apple Developer ID signature or notarization. Gatekeeper can block downloaded copies. Keep macOS protections enabled. Users who require a verified installer should wait for a notarized release.
+
+## What changed in 0.10
+
+**Training → Botly Improver** checks each creator’s last seven days of fictional activity. It runs once every 24 hours while the app is open, catches up on restart and can run immediately with **Review now**. Two separate examples of a supported pattern can lead to a proposal. Replaying one test repeatedly still counts once.
+
+The review looks at saved rewrites, edits to drafts for test fans who opted into evaluation, failed tests, blocked selections and voice training status. It can propose trimming emoji, pet names or an optional follow-up question in casual chat. A photo mistake can lead to a proposal to hold automatic offers and quotes for staff. A hold prevents an automatic delivery. Staff still need to select the right item.
+
+Botly replays the proposed rule against the affected outputs and checks six examples that should stay unchanged. You can approve a single rule, dismiss it or undo an active rule. Approving or undoing clears outstanding drafts for that creator. Two new examples are needed to bring a dismissed or undone proposal back. A change to the evidence invalidates a pending approval.
+
+These are local wording and review rules. No model weights change during this process. Opening another unread chat also leaves ongoing inference intact, while stop requests, staff takeover and policy changes still interrupt it.
 
 ## What changed in 0.9
 
