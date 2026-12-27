@@ -1,10 +1,10 @@
-# Optional local training for Botly for Mac
+# Run Botly’s local chat models on your Mac
 
-The standalone dashboard works without Python. Install this add-on to load the Qwen base model and test local correction training. It is separate from Ollama. The examples in this beta are fictional. A successful test confirms that model files load. It does not establish that the adapter beats the base model or enable live sending.
+The standalone dashboard works without Python. This optional setup enables local Qwen inference and correction training for fictional conversations. It does not require Ollama or a hosted GPU. A successful setup confirms that the model loads. It does not measure sales or enable live sending.
 
 ## Requirements
 
-* Apple Silicon running native arm64 Python 3.12. The reference environment used Python 3.12.16 on macOS 27.2.1. Its pinned MLX 0.33.0 and MLX Metal wheels target macOS 27.0. Older systems can use the standalone dashboard without this environment.
+* Apple Silicon, macOS 15 or later and native arm64 Python 3.12. The pinned [MLX](https://pypi.org/project/mlx/0.33.0/#files) and [MLX Metal](https://pypi.org/project/mlx-metal/0.33.0/#files) packages have compatible wheels starting at macOS 15. The tested configuration is Python 3.12.16 on macOS 27.2.1. macOS 13.5 and 14 can use the standalone dashboard.
 * The installed Botly beta. The example assumes the app is in Applications. Set `APP` to its location if installed elsewhere.
 * An internet connection for Python packages and roughly 2.3 GB of [Qwen3 4B Instruct 2507, 4-bit MLX](https://huggingface.co/mlx-community/Qwen3-4B-Instruct-2507-4bit/tree/50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b) model files. Leave extra space for packages, cache files and local candidates. No hosted GPU is required.
 
@@ -20,7 +20,13 @@ Quit Botly first. Run the following in Terminal on a fresh install. The commands
   TRAIN="$APP/Contents/Resources/Studio/training"
   ROOT="$HOME/Library/Application Support/Botly/MLX"
   test -r "$TRAIN/mac-requirements.txt"
-  python3.12 -c 'import sys,platform; assert sys.version_info[:2]==(3,12) and platform.machine()=="arm64", "Use a native arm64 Python 3.12"'
+  python3.12 -I -S -c '
+import sys, platform
+if sys.version_info[:2] != (3,12) or platform.machine() != "arm64":
+    sys.exit("Use a native arm64 Python 3.12.")
+if sys.platform != "darwin" or int(platform.mac_ver()[0].split(".")[0]) < 15:
+    sys.exit("Local MLX requires macOS 15 or later.")
+'
   mkdir -p "$ROOT"
   cd "$ROOT"
   python3.12 -m venv .venv
@@ -60,10 +66,19 @@ Each file should report `OK`. The final command loads the same local service and
 {"ready": "ce3e2218db3a87ba38302bfc4e762c0458cba7a63d9396a4e06afa5b09d99ec8"}
 ```
 
-If package installation fails because no matching distribution exists, check your Python architecture, version and macOS release. If a checksum differs, stop and verify the download and revision before starting Botly.
+## Check the active engine
+
+Reopen Botly and select **Luna Hart** in **Playground**. Choose **Botly LoRA 05** in **Engine** for conversation. **LoRA 06** is a trial. **Botly LoRA 04** is available for comparison and checks explicit purchases. The saved chat settings use Luna’s original three approved items. Other creators and modified catalogs use the local rules or another available engine. The selected engine may persist across restarts. Some replies, including greetings and boundaries, still use voice rules.
+
+At startup Botly checks the Python version, package metadata and all eleven model file checksums. It does not load the model during that check. The final Terminal command above separately tests loading the model and adapter. The first model reply can take longer while the weights load.
+
+* **No compatible wheel** — Check the Python architecture, version and macOS release.
+* **Missing package or file** — Quit Botly and repeat the installation block. Existing valid downloads can be reused.
+* **Wrong checksum** — Stop and verify the pinned revision. Rename the incomplete model folder, then repeat the download and checks before starting Botly.
+* **Verification timeout** — Keep the model on local storage. Quit Botly and retry after any file transfers finish.
 
 ## Use the correction queue
 
-Reopen Botly. The app checks for the environment and model at startup. In Training, open the decision review form. Submit a fictional case with the correct action. A model error can trigger a candidate training job. Inspect its checks before drawing conclusions. Replaying the same corrections measures repair on those examples. Use new held-out conversations to test generalization.
+In Training, open the decision review form. Submit a fictional case with the correct action. A model error can trigger a candidate training job. Inspect its checks before drawing conclusions. Replaying the same corrections measures repair on those examples. Use new held-out conversations to test generalization.
 
 The local workspace, queue and candidates stay under `~/Library/Application Support/Botly`. They are unencrypted. Keep real messages and credentials out of this beta. To disable the add-on without losing it, quit Botly, rename the MLX folder and reopen Botly.
