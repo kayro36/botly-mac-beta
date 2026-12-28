@@ -2,12 +2,22 @@
 
 A local workspace for trying creator conversations, testing media selection and replaying model mistakes with fictional adults.
 
-**[Download Botly 0.14.0 beta for Mac](https://github.com/kayro36/botly-mac-beta/releases/download/v0.14.0-beta.1/Botly-Mac.zip)** · [Release and checksum](https://github.com/kayro36/botly-mac-beta/releases/tag/v0.14.0-beta.1)
+**[Download Botly 0.15.0 beta for Mac](https://github.com/kayro36/botly-mac-beta/releases/download/v0.15.0-beta.1/Botly-Mac.zip)** · [Release and checksum](https://github.com/kayro36/botly-mac-beta/releases/tag/v0.15.0-beta.1)
 
 Apple Silicon · macOS 13.5 or later · Chrome or your default browser
 
 **Installation limitation**  
 This build has an ad hoc signature. It has no Apple Developer ID signature or notarization. Gatekeeper can block downloaded copies. Keep macOS protections enabled. Users who require a verified installer should wait for a notarized release.
+
+## What changed in 0.15.0
+
+**Video in the vault.** Upload a self-contained H.264 MP4, add a title and confirm a short description. Clips can run from half a second to three minutes, up to 128 MiB. Botly measures duration, picks a poster and samples nine frames locally. It uses your confirmed details to answer questions about the scene.
+
+**Try it in Playground.** Ask how long a clip is, then ask for it by name. Prices appear on a separate card or lock. Test unlock opens the video player. Try a second session and ask for the same clip again. Look in Delivery history to reopen the original. The operator has local file access. The lock simulates a fan’s view.
+
+**Repeat checks.** On six new synthetic videos, Botly blocked all six exact reuploads and 49 of 60 edits. It missed six trims and five off-center crops. It flagged none of 330 comparisons between different videos. These are a few generated scenes with many related edits. Check prior deliveries manually when footage has changed. Records are scoped to one creator and test fan within each test environment.
+
+**What the beta measures.** The 9B weights are unchanged. Training still shows the 0.14 comparison, where Qwen led both blind reviews. Botly Improver can suggest holding automatic media offers for staff after repeated selection mistakes. No creator account or payment service is connected. Use fictional adults and test media. All purchases and balances are simulated.
 
 ## What changed in 0.14.0
 
