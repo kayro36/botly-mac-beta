@@ -2,12 +2,31 @@
 
 A local workspace for trying creator conversations, testing media selection and replaying model mistakes with fictional adults.
 
-**[Download Botly 0.13.0 beta for Mac](https://github.com/kayro36/botly-mac-beta/releases/download/v0.13.0-beta.1/Botly-Mac.zip)** · [Release and checksum](https://github.com/kayro36/botly-mac-beta/releases/tag/v0.13.0-beta.1)
+**[Download Botly 0.14.0 beta for Mac](https://github.com/kayro36/botly-mac-beta/releases/download/v0.14.0-beta.1/Botly-Mac.zip)** · [Release and checksum](https://github.com/kayro36/botly-mac-beta/releases/tag/v0.14.0-beta.1)
 
 Apple Silicon · macOS 13.5 or later · Chrome or your default browser
 
 **Installation limitation**  
 This build has an ad hoc signature. It has no Apple Developer ID signature or notarization. Gatekeeper can block downloaded copies. Keep macOS protections enabled. Users who require a verified installer should wait for a notarized release.
+
+## What changed in 0.14.0
+
+**Photo requests.** A hesitant “send it…” now holds the attachment. Short replies like “yes” expire 30 minutes after a quote. A new, specific request is still possible. Details follow the item the fan last picked. Retrying a receipt or returning for the same photo does not create another purchase.
+
+**Photo history.** The duplicate check recognized 211 of 252 new edits across 12 synthetic photos, up from 57 in 0.13. It caught only 7 of 36 severe crops. Visually similar photos can be flagged by mistake. Verify edited files manually and keep prior delivery records complete.
+
+**Return visits.** If a fan mentioned an event such as a recital or a driving test, Botly can ask about it when they come back. Follow-ups use the last week of that conversation. A cancellation or reset drops the reminder. New checks cover requests to slow down, personal limits and privacy.
+
+**Training → Compare replies.** The new comparison uses 60 fictional chats and two blind AI reviews. Both put Qwen first. Botly 0.14 gained two points in each review over 0.13, from a single conversation. The experimental adapter scored lower in both reviews. It stays out of the app. The scores were frozen before the latest fixes.
+
+| System | First review | Second review |
+| --- | ---: | ---: |
+| Qwen3.5 9B | 64/120 | 70/120 |
+| Botly 0.14 with base 9B | 52/120 | 57/120 |
+| Botly 0.13 with base 9B | 50/120 | 55/120 |
+| Botly 0.14 with LoRA 14 | 44/120 | 47/120 |
+
+Sales, users and unlocks in this beta are simulated. These tests do not establish real-world conversion or revenue.
 
 ## What changed in 0.13.0
 
