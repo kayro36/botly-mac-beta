@@ -2,12 +2,24 @@
 
 A local workspace for trying creator conversations, testing media selection and replaying model mistakes with fictional adults.
 
-**[Download Botly 0.16.0 beta for Mac](https://github.com/kayro36/botly-mac-beta/releases/download/v0.16.0-beta.1/Botly-Mac.zip)** · [Release and checksum](https://github.com/kayro36/botly-mac-beta/releases/tag/v0.16.0-beta.1)
+**[Download Botly 0.17.0 beta for Mac](https://github.com/kayro36/botly-mac-beta/releases/download/v0.17.0-beta.1/Botly-Mac.zip)** · [Release and checksum](https://github.com/kayro36/botly-mac-beta/releases/tag/v0.17.0-beta.1)
 
 Apple Silicon · macOS 13.5 or later · Chrome or your default browser
 
 **Installation limitation**  
 This build has an ad hoc signature. It has no Apple Developer ID signature or notarization. Gatekeeper can block downloaded copies. Keep macOS protections enabled. Users who require a verified installer should wait for a notarized release.
+
+## What changed in 0.17.0
+
+**Two photos match.** A fan can pick “the second one” or change their mind with “actually the other one”. Botly checks the two original files and prices again. A selection alone leaves the photo undelivered. A fresh request can open a lock, while asking the price only shows a card. The selection expires after a half-hour or a new session.
+
+**Make a repeatable test.** In Playground, choose Save as test. Pick Reply only, Price card only or Attach media. For a price or attachment, choose the expected item. Open Evaluations → My tests to run it again. Tests retain the session gaps, recent delivery IDs and choice order, including the state before the last unlock.
+
+**See a correction change the next reply.** Training shows four examples from a local 9B test with fictional adults. Two rewrites led to a proposal to remove emoji. Before approval, three of four model replies used emoji. After approval, none did. Undo restored all four original answers. One rules-only response was excluded. This checks a style preference for one creator. The 9B weights stayed the same. The historical blind comparisons are labelled by version.
+
+**Video edits.** Botly now checks whether the same crop and trim explain the motion throughout the video. On five new synthetic videos it blocked all five exact copies and 38 of 45 edits, up from 25 edits in 0.16. Neither build blocked any of 200 unrelated comparisons on this set. These are related variants of a few scenes. Misses include severe crops and trims. Check earlier deliveries and use Same footage as for known edits.
+
+All activity is local. Use fictional adult test chats and media. Purchases, balances and deliveries are simulated. No live creator platform is connected.
 
 ## What changed in 0.16.0
 
