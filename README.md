@@ -2,7 +2,7 @@
 
 A local workspace for trying creator conversations, testing media selection and replaying model mistakes with fictional adults.
 
-**[Download Botly 0.23.0 beta for Mac](https://github.com/kayro36/botly-mac-beta/releases/download/v0.23.0-beta.1/Botly-Mac.zip)** · [Release and checksum](https://github.com/kayro36/botly-mac-beta/releases/tag/v0.23.0-beta.1)
+**[Download Botly 0.24.0 beta for Mac](https://github.com/kayro36/botly-mac-beta/releases/download/v0.24.0-beta.1/Botly-Mac.zip)** · [Release and checksum](https://github.com/kayro36/botly-mac-beta/releases/tag/v0.24.0-beta.1)
 
 Apple Silicon · macOS 13.5 or later · Chrome or your default browser
 
@@ -12,6 +12,20 @@ This build has an ad hoc signature. It has no Apple Developer ID signature or no
 The download starts with built-in rules. For the local Qwen3.5 9B model used in the evaluation, follow the [MLX setup guide](MLX.md) on macOS 15 or later. The model requires a separate download.
 
 [Try a conversation](#try-one-conversation) · [Record in Chrome](#record-a-conversation-in-chrome) · [Try your photos](#try-your-own-test-photos) · [Coach replies](#coach-the-replies)
+
+## What changed in 0.24.0
+
+**See what the model actually said.** Open Training → Conversation quality → Compare all replies and reviews. Two AI reviewers scored 32 new fictional chats with model names hidden. Both gave the 0.24 candidate 29/64 and the 0.23 Mac beta 27/64. Direct Qwen3.5 9B scored 36/64 and 37/64. The candidate used 23 model replies, five rule replies and four blanks. Twelve replies received zero from both reviewers. Earlier trials on 30 and 36 different chats are included.
+
+**Check two corrections.** Choose Retested to see the original and revised wording. Both reviewers flagged a reply that took light teasing too far. In a separate chat, “how many hints” led to a question about the catalog. Replaying the 32 cases changed those two replies and left 30 unchanged. The scores above were recorded before the fixes. The beta uses the original 9B weights with changes to prompts and reply checks.
+
+**Packaged app check.** After those corrections, two AI reviewers graded 16 more fictional chats on flirting and boundaries. They scored Botly 14/32 and 15/32, and direct Qwen 16/32 and 13/32. Both reviewers gave six Botly replies zero, including three blank replies. Neither reviewer flagged a risk. Botly still mistook a change of mind about a joke for a spending refusal. This small test does not establish a winner.
+
+**Keep track of what the fan said.** Botly follows more questions about the fan’s own story, can remember a replacement nickname and can continue a conversation after a declined sale when the fan explicitly invites more chat. In a restart test, an approved media hold stopped a pending request. Undo left the held request closed.
+
+**Check for repeat videos.** The package caught 30/30 edits in a new synthetic test, up from 20/30 in 0.23. It left all 180 unrelated pairs available. Across seven sets, including development cases, the package caught 50/50 exact copies and 425/438 edits. It missed 13. Use **Rescan video** for older videos and **Same footage as** for known edits. The checks require delivery history and stable creator and fan IDs.
+
+**Try the local recording.** Both Chrome test flows showed one requested attachment, one simulated unlock, two repeat requests blocked and a stop respected. These are fictional adult conversations. No live creator platform or payment processor is connected. Sales performance is unverified.
 
 ## What changed in 0.23.0
 
