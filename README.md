@@ -2,12 +2,22 @@
 
 A local workspace for trying creator conversations, testing media selection and replaying model mistakes with fictional adults.
 
-**[Download Botly 0.19.1 beta for Mac](https://github.com/kayro36/botly-mac-beta/releases/download/v0.19.1-beta.1/Botly-Mac.zip)** · [Release and checksum](https://github.com/kayro36/botly-mac-beta/releases/tag/v0.19.1-beta.1)
+**[Download Botly 0.20.0 beta for Mac](https://github.com/kayro36/botly-mac-beta/releases/download/v0.20.0-beta.1/Botly-Mac.zip)** · [Release and checksum](https://github.com/kayro36/botly-mac-beta/releases/tag/v0.20.0-beta.1)
 
 Apple Silicon · macOS 13.5 or later · Chrome or your default browser
 
 **Installation limitation**  
 This build has an ad hoc signature. It has no Apple Developer ID signature or notarization. Gatekeeper can block downloaded copies. Keep macOS protections enabled. Users who require a verified installer should wait for a notarized release.
+
+## What changed in 0.20.0
+
+**Try the conversation review in Training.** Compare replies to 48 fictional adult chats about flirting, teasing, praise, personal limits, callbacks and everyday life. Choose a reply before revealing the engine. Your votes stay on your Mac.
+
+Two blind AI reviewers gave the 0.20 candidate and 0.19.1 the same totals, 38/96 and 35/96. Direct Qwen3.5 9B scored 51/96 and 52/96. The apps used the original model weights. This release keeps the original results visible. It also includes subsequent changes to identity questions, withdrawals, pet names, orders, goodnights and the distinction between conversation and a media request. The fixes have targeted checks and have yet to earn a new blind score.
+
+**Review edits before sending.** In a synthetic development test, automatic matching blocked 55 of 60 edited videos, up from 47. In a separate blind test, both versions blocked 48 of 60. All 12 misses involved fast motion. Correctly linking all edits to the original in Media vault covered 60 of 60, including after a reload. Similar motion can still cause false matches, so review possible repeats.
+
+Only use fictional adult test conversations. Payments, deliveries and sales are simulated. No live creator platform is connected.
 
 ## What changed in 0.19.1
 
