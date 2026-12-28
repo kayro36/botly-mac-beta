@@ -2,7 +2,7 @@
 
 A local workspace for trying creator conversations, testing media selection and replaying model mistakes with fictional adults.
 
-**[Download Botly 0.22.0 beta for Mac](https://github.com/kayro36/botly-mac-beta/releases/download/v0.22.0-beta.1/Botly-Mac.zip)** · [Release and checksum](https://github.com/kayro36/botly-mac-beta/releases/tag/v0.22.0-beta.1)
+**[Download Botly 0.23.0 beta for Mac](https://github.com/kayro36/botly-mac-beta/releases/download/v0.23.0-beta.1/Botly-Mac.zip)** · [Release and checksum](https://github.com/kayro36/botly-mac-beta/releases/tag/v0.23.0-beta.1)
 
 Apple Silicon · macOS 13.5 or later · Chrome or your default browser
 
@@ -12,6 +12,28 @@ This build has an ad hoc signature. It has no Apple Developer ID signature or no
 The download starts with built-in rules. For the local Qwen3.5 9B model used in the evaluation, follow the [MLX setup guide](MLX.md) on macOS 15 or later. The model requires a separate download.
 
 [Try a conversation](#try-one-conversation) · [Record in Chrome](#record-a-conversation-in-chrome) · [Try your photos](#try-your-own-test-photos) · [Coach replies](#coach-the-replies)
+
+## What changed in 0.23.0
+
+**Keep the conversation on track.** A fan can ask to keep flirting without couple language, rule out a specific title or ask to leave a subject alone. Botly distinguishes talking about punctuation from a request to stop. It also handles more questions about a fan’s own story without requesting private creator facts. These checks cover specific English phrasing and can still miss context.
+
+**Protect photo history.** The Inbox now checks a trusted single-photo ID and the associated file when someone uploads a renamed or resized version of a known edit. The check survived restart and a returning fan’s new session for both paid and pending locks, without giving access to an unpaid item. It needs an unambiguous mapping and a stable creator and fan identity. Unknown edits can still slip through. For video edits use **Same footage as** in Media vault.
+
+**See whether training helped.** Open Training → Did training improve replies? Two AI reviewers scored the same 48 new fictional conversations in different orders. They saw the replies without model names. Training a 9B adapter on 189 fictional examples changed 1,064,960 adapter weights. Both reviewers flagged a reply that used a title the fan had objected to. This beta keeps the original weights.
+
+| Version | Reviewer 1 | Reviewer 2 |
+| --- | ---: | ---: |
+| Botly 0.22 | 39 / 96 | 40 / 96 |
+| First 0.23 candidate with original weights | 39 / 96 | 40 / 96 |
+| First 0.23 candidate with the trained adapter | 37 / 96 | 36 / 96 |
+| Direct Qwen3.5 9B | 48 / 96 | 49 / 96 |
+
+On 24 separate chats, a broader prompt scored 16 and 16 out of 48. Version 0.22 scored 17 and 18, and Qwen scored 19 with both reviewers. We removed that prompt. Training shows both trials and the subsequent replay. The release answered all 108 earlier conversations on replay, including 15 previous blanks. It made no offers. The 9B model wrote 87 replies and rules supplied 21. Some details were still wrong. For example, the assistant missed a change in the fan’s favorite detail. These replays measure specific fixes and do not establish general chat quality.
+
+Only use fictional adult test conversations. Payments, deliveries and sales are simulated. No live creator platform is connected.
+
+<details>
+<summary>Earlier releases through 0.22.0</summary>
 
 ## What changed in 0.22.0
 
@@ -24,9 +46,6 @@ The download starts with built-in rules. For the local Qwen3.5 9B model used in 
 **Review repeated mistakes.** Training → Botly Improver checks for recurring corrections daily while running. It replays proposed rules and waits for approval. You can undo each change. This release uses the same model weights.
 
 Only use fictional adult test conversations. Payments, deliveries and sales are simulated. No live creator platform is connected.
-
-<details>
-<summary>Earlier releases through 0.21.0</summary>
 
 ## What changed in 0.21.0
 
