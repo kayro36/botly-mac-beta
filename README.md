@@ -2,7 +2,7 @@
 
 A local workspace for trying creator conversations, testing media selection and replaying model mistakes with fictional adults.
 
-**[Download Botly 0.24.0 beta for Mac](https://github.com/kayro36/botly-mac-beta/releases/download/v0.24.0-beta.1/Botly-Mac.zip)** · [Release and checksum](https://github.com/kayro36/botly-mac-beta/releases/tag/v0.24.0-beta.1)
+**[Download Botly 0.25.0 beta for Mac](https://github.com/kayro36/botly-mac-beta/releases/download/v0.25.0-beta.1/Botly-Mac.zip)** · [Release and checksum](https://github.com/kayro36/botly-mac-beta/releases/tag/v0.25.0-beta.1)
 
 Apple Silicon · macOS 13.5 or later · Chrome or your default browser
 
@@ -12,6 +12,20 @@ This build has an ad hoc signature. It has no Apple Developer ID signature or no
 The download starts with built-in rules. For the local Qwen3.5 9B model used in the evaluation, follow the [MLX setup guide](MLX.md) on macOS 15 or later. The model requires a separate download.
 
 [Try a conversation](#try-one-conversation) · [Record in Chrome](#record-a-conversation-in-chrome) · [Try your photos](#try-your-own-test-photos) · [Coach replies](#coach-the-replies)
+
+## What changed in 0.25.0
+
+**Pick up a conversation after a break.** With the built-in rules, a returning fan who mentioned beach photos got “heyy, beach at sunrise or sunset?” after a restart. When the fan asked to leave the topic alone, Botly dropped it from later replies. Switching off personal memory preserves the delivery history. It does not delete existing messages.
+
+**Keep different cuts of the same video together.** Use **Same footage as** while both files are available. Botly now saves those links with delivery history. In 32 scripted checks across eight synthetic scenes, removing the original catalog entries previously let 32 repeats through. This beta stopped all 32 and allowed all 64 unrelated cases. For a late link in Playground, save a Playground action while both items are present. Botly cannot recover a link deleted before it was saved. Keep creator and fan IDs consistent.
+
+**Review close video edits manually.** Across seven sets, automatic visual checks caught 50/50 exact copies and 425/438 edits, with 13 misses. None of 3,080 unrelated comparisons was blocked. This is a separate check from the staff links above.
+
+**See all the replies.** Open Training → Conversation quality → Compare final replies. On 24 fresh fictional chats, both blind AI reviewers gave Botly 21/48 and direct Qwen3.5 9B 30/48. Both gave eight Botly replies zero, including five blanks. Neither flagged a risk in this sample. The optional 9B model wrote 17 replies.
+
+**See what training changed.** We trained a local adapter on 176 fictional examples. On 40 different chats it improved seven combined ratings, lowered six and tied 27. We kept the original weights. Both reviewers flagged one original response that gave orders after a fan withdrew permission. After changes to the conversation logic, an unscored replay honored that limit and filled seven blanks. Choose **Retested** to read each change. These replays are separate from the 24 fresh chats.
+
+**Test locally.** The app uses fictional adult conversations and simulated unlocks. No live creator account or payment processor is connected. Sales performance is unverified.
 
 ## What changed in 0.24.0
 
