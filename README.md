@@ -2,12 +2,26 @@
 
 A local workspace for trying creator conversations, testing media selection and replaying model mistakes with fictional adults.
 
-**[Download Botly 0.10.0 beta for Mac](https://github.com/kayro36/botly-mac-beta/releases/download/v0.10.0-beta.1/Botly-Mac.zip)** · [Release and checksum](https://github.com/kayro36/botly-mac-beta/releases/tag/v0.10.0-beta.1)
+**[Download Botly 0.11.0 beta for Mac](https://github.com/kayro36/botly-mac-beta/releases/download/v0.11.0-beta.1/Botly-Mac.zip)** · [Release and checksum](https://github.com/kayro36/botly-mac-beta/releases/tag/v0.11.0-beta.1)
 
 Apple Silicon · macOS 13.5 or later · Chrome or your default browser
 
 **Installation limitation**  
 This build has an ad hoc signature. It has no Apple Developer ID signature or notarization. Gatekeeper can block downloaded copies. Keep macOS protections enabled. Users who require a verified installer should wait for a notarized release.
+
+## What changed in 0.11
+
+**Training → Botly Improver** shows what happens after approval. For every active rule, see how many recent Inbox drafts it changed, how many staff sent unchanged and when staff put wording back. Two reversals or two more corrections of the original issue flag a rule for review. Only distinct, opted-in test turns from the current approval count. Automatic sends and holds stay separate. You can undo the rule at any time.
+
+**Returning conversations** can pick up a prior hobby or work shift after a gap. A quick interruption keeps the current topic. Botly handles casual openers such as “guess what” and negative answers about weekend plans. The Inbox distinguishes replies from the 9B engine and local rules. If a draft calls a person or pet a “move” or “strategy,” Botly tries one fresh reply before falling back.
+
+**Inbox → Import history** updates multiple linked test fans for one creator. Download the CSV template, fill in the stable IDs and mark previously delivered items as `sent` or `owned`. Use `none` with an empty media ID only for a fan with no previous deliveries. Include free photos and unopened locks. Preview the changes and confirm completeness only after checking each listed fan’s full history.
+
+* Up to 2,500 rows per file. Only use fictional test data. An unknown fan, wrong creator or unresolved item stops the entire import.
+* Incomplete histories hold attachments. A repeated import makes no duplicate delivery records. Saving changed histories clears their open drafts and queued replies.
+* A missing or reused vault ID can no longer erase a known file match when the original file evidence survives. Similarity checks have limits, particularly on heavily edited images.
+
+This release uses the existing model weights. The app has no connection to a live creator account or payment provider.
 
 ## What changed in 0.10
 
