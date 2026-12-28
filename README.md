@@ -2,12 +2,31 @@
 
 A local workspace for trying creator conversations, testing media selection and replaying model mistakes with fictional adults.
 
-**[Download Botly 0.15.0 beta for Mac](https://github.com/kayro36/botly-mac-beta/releases/download/v0.15.0-beta.1/Botly-Mac.zip)** · [Release and checksum](https://github.com/kayro36/botly-mac-beta/releases/tag/v0.15.0-beta.1)
+**[Download Botly 0.16.0 beta for Mac](https://github.com/kayro36/botly-mac-beta/releases/download/v0.16.0-beta.1/Botly-Mac.zip)** · [Release and checksum](https://github.com/kayro36/botly-mac-beta/releases/tag/v0.16.0-beta.1)
 
 Apple Silicon · macOS 13.5 or later · Chrome or your default browser
 
 **Installation limitation**  
 This build has an ad hoc signature. It has no Apple Developer ID signature or notarization. Gatekeeper can block downloaded copies. Keep macOS protections enabled. Users who require a verified installer should wait for a notarized release.
+
+## What changed in 0.16.0
+
+**Try two sessions in Playground.** Start a new fictional adult chat with Playful selected. Try “i just got back from walking my dog”, “his name is arlo” and “he ate my headphones again 😂”. Choose Next session and ask “what was my dog called again?” The app also handles more name corrections, changes of plans and requests for affectionate language. You can ask it to drop pet names.
+
+**Check a delivery.** Try “that beach pic got me weak lol 😮‍💨”, “what else u got from that day?” and “lemme see” with the sample beach photo. Check the price on the lock and try Test unlock. Ask again in another session to check the previous delivery.
+
+**Link alternate edits.** In Media vault, use **Same footage as** to link another cut to the original. That link is permanent. The app checks known deliveries for the same creator and test fan in that workspace. IDs shared by two creators stay separate. Botly caught all 5 exact video copies and 22 of 40 edited versions of five new synthetic clips, up from 15 edited versions in 0.15. It flagged none of 180 comparisons with different clips. Crops and trims still escape detection, so review the history before sending.
+
+**Compare replies in Training.** Two AI reviewers scored 36 fictional conversations per round without seeing system names. The results below are points out of 72 for each reviewer.
+
+| Round | Botly 0.16 | Botly 0.15 | Qwen3.5 9B |
+| --- | --- | --- | --- |
+| First test | 42 / 42 | 42 / 42 | 45 / 46 |
+| Fresh retest | 49 / 49 | 48 / 48 | 45 / 45 |
+
+Both reviewers favored 0.16 over 0.15 on one retest case and tied the other 35. The two rounds use different conversations. These scores predate the final fixes to praise and recall. The 9B model wrote 27 retest replies for Botly 0.16. The app uses rules and checks alongside the model. The weights did not change. These tests measure conversation quality, without measuring revenue.
+
+**Daily review.** Botly Improver checks recurring issues in eligible test conversations when the app is running. Review a proposed change before enabling it for one creator. The public beta runs fictional conversations locally. All unlocks and sales are simulated. No creator accounts, billing or live messaging are connected.
 
 ## What changed in 0.15.0
 
