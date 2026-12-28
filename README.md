@@ -2,7 +2,7 @@
 
 A local workspace for trying creator conversations, testing media selection and replaying model mistakes with fictional adults.
 
-**[Download Botly 0.21.0 beta for Mac](https://github.com/kayro36/botly-mac-beta/releases/download/v0.21.0-beta.1/Botly-Mac.zip)** · [Release and checksum](https://github.com/kayro36/botly-mac-beta/releases/tag/v0.21.0-beta.1)
+**[Download Botly 0.22.0 beta for Mac](https://github.com/kayro36/botly-mac-beta/releases/download/v0.22.0-beta.1/Botly-Mac.zip)** · [Release and checksum](https://github.com/kayro36/botly-mac-beta/releases/tag/v0.22.0-beta.1)
 
 Apple Silicon · macOS 13.5 or later · Chrome or your default browser
 
@@ -12,6 +12,21 @@ This build has an ad hoc signature. It has no Apple Developer ID signature or no
 The download starts with built-in rules. For the local Qwen3.5 9B model used in the evaluation, follow the [MLX setup guide](MLX.md) on macOS 15 or later. The model requires a separate download.
 
 [Try a conversation](#try-one-conversation) · [Record in Chrome](#record-a-conversation-in-chrome) · [Try your photos](#try-your-own-test-photos) · [Coach replies](#coach-the-replies)
+
+## What changed in 0.22.0
+
+**Remember a change of mind.** Try “call me jay, i prefer neon sets and i love hiking”, then “actually i prefer beach now” and “don't bring up hiking again”. In a recorded test, 0.21 brought up hiking on the next visit. This build kept the name and updated photo preference after a restart and dropped the hobby. This covers specific English phrases. The conversation transcript stays intact.
+
+**Check older clips.** Open Media vault, edit a saved clip and choose **Rescan video** to add samples. The automatic check caught 68 of 80 edited clips, up from 62 in 0.21 on the same synthetic set. It caught 8 exact copies and blocked none of 616 unrelated pairs. It missed 12 edits. For known edits, use **Same footage as** before sending. Correctly linking every edit covered all 80 in this test. Links are permanent. Checks depend on a stable creator and fan ID and the delivery history available in the same workspace.
+
+**Review the results.** Training → Memory and repeat sends shows the earlier fixes. In a separate blind test on 36 new fictional conversations, two AI reviewers scored this build 33 and 32 out of 72. Direct Qwen3.5 9B scored 43 and 42. Botly used model replies on 26 turns. Both reviewers gave zero to 11 Botly replies, including four blanks. One reviewer flagged a reply that only partly respected a request to avoid couple language. These prompts differ from earlier rounds and do not measure sales.
+
+**Review repeated mistakes.** Training → Botly Improver checks for recurring corrections daily while running. It replays proposed rules and waits for approval. You can undo each change. This release uses the same model weights.
+
+Only use fictional adult test conversations. Payments, deliveries and sales are simulated. No live creator platform is connected.
+
+<details>
+<summary>Earlier releases through 0.21.0</summary>
 
 ## What changed in 0.21.0
 
@@ -26,9 +41,6 @@ The download starts with built-in rules. For the local Qwen3.5 9B model used in 
 **Review repeated mistakes.** Training → Botly Improver checks staff corrections daily while the app runs. Two distinct examples can trigger a suggestion for one creator. Review its replays, approve or dismiss it, and undo changes if needed. No model weights changed in this release.
 
 Only use fictional adult test conversations. Payments, deliveries and sales are simulated. No live creator platform is connected.
-
-<details>
-<summary>Earlier releases through 0.20.0</summary>
 
 ## What changed in 0.20.0
 
