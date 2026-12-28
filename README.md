@@ -1,8 +1,8 @@
 # Botly for Mac
 
-A local workspace for trying creator conversations, testing media selection and replaying model mistakes with fictional adults.
+[Botly](https://kayro36.github.io/botly-mac-beta/) keeps creator records, fan notes, media history and sale alerts together on your Mac.
 
-**[Download Botly 0.26.0 beta for Mac](https://github.com/kayro36/botly-mac-beta/releases/download/v0.26.0-beta.1/Botly-Mac.zip)** · [Release and checksum](https://github.com/kayro36/botly-mac-beta/releases/tag/v0.26.0-beta.1)
+**[Download Botly 0.27.0 beta for Mac](https://github.com/kayro36/botly-mac-beta/releases/download/v0.27.0-beta.1/Botly-Mac.zip)** · [Release and checksum](https://github.com/kayro36/botly-mac-beta/releases/tag/v0.27.0-beta.1)
 
 Apple Silicon · macOS 13.5 or later · Chrome or your default browser
 
@@ -12,6 +12,12 @@ This build has an ad hoc signature. It has no Apple Developer ID signature or no
 The download starts with built-in rules. For the local Qwen3.5 9B model used in the evaluation, follow the [MLX setup guide](MLX.md) on macOS 15 or later. The model requires a separate download.
 
 [Try a conversation](#try-one-conversation) · [Record in Chrome](#record-a-conversation-in-chrome) · [Try your photos](#try-your-own-test-photos) · [Coach replies](#coach-the-replies)
+
+## What changed in 0.27.0
+
+The creator dashboard starts empty and keeps manual records separate from the simulator. Add a creator, a stable fan alias and media sets with consistent file IDs. Check each set for overlap before sharing. Log delivery and confirm payment only after checking the platform. Telegram can send the sale amount to a paired destination. Use a dedicated bot from BotFather and pair from Telegram in the dashboard. A token is saved in a private file on your Mac.
+
+Local records are unencrypted. Botly does not log in to OnlyFans, sync conversations, send media or process payments. Open Simulator & evaluations to access the fictional workspace described below.
 
 ## What changed in 0.26.0
 
