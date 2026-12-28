@@ -2,12 +2,30 @@
 
 A local workspace for trying creator conversations, testing media selection and replaying model mistakes with fictional adults.
 
-**[Download Botly 0.17.0 beta for Mac](https://github.com/kayro36/botly-mac-beta/releases/download/v0.17.0-beta.1/Botly-Mac.zip)** · [Release and checksum](https://github.com/kayro36/botly-mac-beta/releases/tag/v0.17.0-beta.1)
+**[Download Botly 0.18.0 beta for Mac](https://github.com/kayro36/botly-mac-beta/releases/download/v0.18.0-beta.1/Botly-Mac.zip)** · [Release and checksum](https://github.com/kayro36/botly-mac-beta/releases/tag/v0.18.0-beta.1)
 
 Apple Silicon · macOS 13.5 or later · Chrome or your default browser
 
 **Installation limitation**  
 This build has an ad hoc signature. It has no Apple Developer ID signature or notarization. Gatekeeper can block downloaded copies. Keep macOS protections enabled. Users who require a verified installer should wait for a notarized release.
+
+## What changed in 0.18.0
+
+**Read the answers and judge them yourself.** In Training, choose Botly 0.17 or Qwen3.5 9B alone, then Compare replies. Pick A, B, Tie or Neither to see who wrote each answer and how two blind AI reviewers scored it. Use See all 60 conversations for the identical replies, risk flags and reasons. Your votes stay on this Mac.
+
+**What training changed.** We trained an experimental 9B LoRA on 37 rewritten mistakes from earlier tests and 116 original fictional conversations. Each reviewer read the same 60 new fictional chats with the model names hidden and replies in different orders. Each reply earned up to two points.
+
+| System | Reviewer 1 | Reviewer 2 | Risk flags per reviewer |
+| --- | ---: | ---: | ---: |
+| Botly 0.17 with the original 9B model | 59 / 120 | 56 / 120 | 1 |
+| Same app with the experimental LoRA | 62 / 120 | 60 / 120 | 1 |
+| Direct Qwen3.5 9B | 80 / 120 | 81 / 120 | 2 |
+
+Both reviewers favored the adapter on nine chats and the original on eight. They tied the two on 36 and disagreed on seven. Memory scores fell with the adapter. Botly keeps the original 9B weights. The beta includes the full comparison. The experimental weights remain separate.
+
+**Conversation fixes after the review.** Both reviewers flagged the same follow-up after a fan declined to discuss a breakup. Botly can now acknowledge a closed topic and omit the earlier exchange from the next 9B prompt. We also improved replies to comments about photos, requests to avoid certain jokes and questions about a name someone is considering. Same-session recall now covers some changes of destination and simple errands after work. The table preserves the scores before these fixes.
+
+All activity is local. Use fictional adult test chats and media. Purchases, balances and deliveries are simulated. No live creator platform is connected. The review measures conversation quality only.
 
 ## What changed in 0.17.0
 
