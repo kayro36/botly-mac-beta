@@ -2,12 +2,22 @@
 
 A local workspace for trying creator conversations, testing media selection and replaying model mistakes with fictional adults.
 
-**[Download Botly 0.19.0 beta for Mac](https://github.com/kayro36/botly-mac-beta/releases/download/v0.19.0-beta.1/Botly-Mac.zip)** · [Release and checksum](https://github.com/kayro36/botly-mac-beta/releases/tag/v0.19.0-beta.1)
+**[Download Botly 0.19.1 beta for Mac](https://github.com/kayro36/botly-mac-beta/releases/download/v0.19.1-beta.1/Botly-Mac.zip)** · [Release and checksum](https://github.com/kayro36/botly-mac-beta/releases/tag/v0.19.1-beta.1)
 
 Apple Silicon · macOS 13.5 or later · Chrome or your default browser
 
 **Installation limitation**  
 This build has an ad hoc signature. It has no Apple Developer ID signature or notarization. Gatekeeper can block downloaded copies. Keep macOS protections enabled. Users who require a verified installer should wait for a notarized release.
+
+## What changed in 0.19.1
+
+**Read the 24 follow-up conversations in Training.** Two AI reviewers rated the released 0.19.0 app and direct Qwen3.5 9B on 24 new fictional chats. Both gave Botly 31/48. Direct Qwen received 29/48 and 30/48. Neither reviewer flagged a Botly reply, and each flagged one Qwen reply. Of the 24 Botly replies, 16 used model output. The rest used the app’s rules.
+
+The overall lead was small. Both reviewers gave Botly 7/8 on memory against Qwen’s 5/8, and just 3/8 on flirting against Qwen’s 7/8. The earlier 48-chat comparison favored direct Qwen. The sets contain different conversations, so they cannot establish a trend.
+
+**The patch addresses four missed replies.** Botly recognizes a request for feedback on an earlier invitation to flirt, leaves a named subject alone, follows a switch from a private question to a food debate and distinguishes styling advice from a price objection. We replayed those four cases and kept the original scores. The patch itself has no new blind score. No model weights changed.
+
+Only use fictional adult test conversations. Payments, deliveries and sales are simulated. No live creator platform is connected.
 
 ## What changed in 0.19.0
 
