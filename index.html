@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Botly for Mac · A creator inbox with a memory</title>
-<meta name="description" content="Keep fan notes, review replies, check past deliveries and record confirmed sales in Botly’s local Mac beta for creators and agencies.">
+<title>Botly for Mac · Fan CRM and sales tracking for creators</title>
+<meta name="description" content="Keep fan notes, check past deliveries and record confirmed sales in Botly’s local Mac beta for creators and agencies.">
 <meta name="theme-color" content="#2f41e3">
 <link rel="icon" href="icon.png">
 <link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
@@ -19,7 +19,7 @@ a{color:inherit;text-decoration:none}a:hover,summary:hover{color:var(--b)}:focus
 @media(max-width:1050px){.stage{padding:6% 5% 4%}.intro .row{gap:14px}.intro .btn{padding-inline:17px}.hero{gap:3%}.scene{min-height:280px}.features{gap:30px}.tags button{padding:9px 12px}}
 @media(max-width:860px){header nav{display:none}.hero,.split,.faq{display:block}.hero{padding:55px 0}.intro{text-align:center}.intro>p{margin:20px auto 25px}.intro .row,.intro .label{justify-content:center}.stage{max-width:555px;margin:38px auto 0;padding:6%}.features{grid-template-columns:1fr 1fr;margin-top:35px}.band,.steps,.faq{padding:62px 0}.split>p,.split>div+div{margin-top:28px}.price{display:block}.price .btn{margin-top:25px}.price .note{text-align:left}footer{flex-wrap:wrap}footer nav{gap:14px;flex-wrap:wrap}}
 @media(max-width:530px){header{padding:18px 0}.brand{width:99px}.small{padding:10px 13px}.hero{padding-top:42px}h1{font-size:clamp(39px,10.9vw,55px)}.intro .row{flex-direction:column}.stage{padding:17px 12px;border-radius:23px}.window{font-size:13px}.person{padding:13px 14px}.scene{padding:0 13px 15px;min-height:275px;gap:11px}.asset{gap:8px;padding:8px}.asset>svg{width:38px;height:39px}.asset strong{font-size:11px}.tags{margin-top:16px}.tags button{font-size:12px;padding:8px 10px}.features{display:block}.features article{margin-top:24px;padding-top:21px}.features svg{margin-bottom:8px}.price{padding:33px 24px;border-radius:22px}.price .btn{width:100%}.price .note{text-align:center}footer{gap:25px}.steps h2,.faq h2{font-size:38px}summary{font-size:17px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
-</style>
+.ledger{display:grid;gap:10px;padding:2px 5px}.ledger div{display:flex;justify-content:space-between;align-items:center;gap:14px}.ledger small{color:var(--gray);font-size:13px}.ledger b{font-size:14px;text-align:right;font-weight:580}@media(max-width:430px){.ledger b,.ledger small{font-size:11.5px}}</style>
 </head>
 <body>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0"><defs>
@@ -34,38 +34,39 @@ a{color:inherit;text-decoration:none}a:hover,summary:hover{color:var(--b)}:focus
 <div class="intro">
 <div class="label"><i></i>Mac beta &nbsp; / &nbsp; 0.27</div>
 <h1>Pick up where<br>you <em>left off.</em></h1>
-<p>Botly gives creators and agencies one place to remember fans, draft replies and check which photos they’ve already sent.</p>
+<p>Keep fan notes, check for repeat media and track paid unlocks on your Mac. Conversations stay on OnlyFans.</p>
 <div class="row"><a class="btn" href="https://github.com/kayro36/botly-mac-beta/releases/download/v0.27.0-beta.1/Botly-Mac.zip"><svg aria-hidden="true"><use href="#down"/></svg>Download for Mac</a><a href="#workflow">How it works ↓</a></div>
 <small class="note">Apple silicon · macOS 13.5+ · <a href="#install">Unnotarized beta</a></small>
 </div>
-<div class="stage" aria-label="Interactive example of a Botly conversation">
+<div class="stage" aria-label="Interactive example of a fan record">
 <div class="window"><div class="windowhead"><span class="dots"><i></i><i></i><i></i></span>Fan CRM<img src="botly.svg" alt="Botly"></div>
 <div class="person"><span class="avatar">JL</span><div><b>Jamie L.</b><small>Returning fan</small></div><svg aria-hidden="true"><use href="#book"/></svg></div>
 <div aria-live="polite">
-<div class="scene" id="chat"><div class="memory"><svg><use href="#heart"/></svg>Last chat · Jamie’s first gig was Friday</div>
-<div class="bubble">hey stranger 👀</div><span class="eyeline">Draft for review</span><div class="bubble mine">hey baby xo how’d the gig go??</div><div class="bubble">i actually got an encore 😭</div></div>
-<div class="scene" id="media" hidden><div class="bubble">got another one from the coast?</div><div class="asset"><svg><use href="#coast"/></svg><div><b>Sunset Coast</b><small>Sent last week</small></div><strong class="hold">Skipped</strong></div><div class="asset"><svg style="filter:hue-rotate(225deg)"><use href="#coast"/></svg><div><b>Blue Hour</b><small>No prior delivery</small></div><strong>For review</strong></div><small class="eyeline">Based on saved history</small></div>
-<div class="scene" id="sold" hidden><div class="memory"><svg><use href="#book"/></svg>Sales log · Manually confirmed</div><div class="asset"><svg style="filter:hue-rotate(225deg)"><use href="#coast"/></svg><div><b>Blue Hour</b><small>Jamie L.</small></div><strong>$18.00</strong></div><div class="bubble">Telegram alert preview<br><b>New media sale · $18.00</b></div></div>
+<div class="scene" id="profile"><div class="memory"><svg><use href="#heart"/></svg>Fan notes · Jamie’s first gig was Friday</div>
+<div class="ledger"><div><small>Prefers</small><b>Beach photos at dusk</b></div><div><small>Follow up</small><b>Ask how the encore went</b></div></div>
+<div class="asset"><svg><use href="#coast"/></svg><div><b>Sunset Coast</b><small>Delivered last week</small></div><strong class="hold">Unpaid</strong></div></div>
+<div class="scene" id="media" hidden><div class="memory">Check for repeats · 2 sets</div><div class="asset"><svg><use href="#coast"/></svg><div><b>Sunset Coast</b><small>Sent last week</small></div><strong class="hold">Skipped</strong></div><div class="asset"><svg style="filter:hue-rotate(225deg)"><use href="#coast"/></svg><div><b>Blue Hour</b><small>No prior delivery</small></div><strong>For review</strong></div><small class="eyeline">Based on saved history</small></div>
+<div class="scene" id="sold" hidden><div class="memory"><svg><use href="#book"/></svg>Sales log · Manually confirmed</div><div class="asset"><svg style="filter:hue-rotate(225deg)"><use href="#coast"/></svg><div><b>Blue Hour</b><small>Jamie L.</small></div><strong>$18.00</strong></div><div class="bubble">Telegram alert preview<br><b>Botly • $18 media sale 🎉</b></div></div>
 </div></div>
-<div class="tags" role="group" aria-label="Select an example"><button aria-pressed="true" aria-controls="chat">Conversation</button><button aria-pressed="false" aria-controls="media">Media</button><button aria-pressed="false" aria-controls="sold">Sale</button></div>
+<div class="tags" role="group" aria-label="Select an example"><button aria-pressed="true" aria-controls="profile">Fan record</button><button aria-pressed="false" aria-controls="media">Media</button><button aria-pressed="false" aria-controls="sold">Sale</button></div>
 <small>Illustrative walkthrough · Fictional fan</small>
 </div>
 </section>
 <section class="band" id="features"><div class="wrap">
 <div class="split"><div><div class="label">The workspace</div><h2>A better memory<br>for every chat.</h2></div><p>Keep a separate history for each creator. See the details that matter before you reply, including what a fan asked for and what they’ve already received.</p></div>
 <div class="features">
-<article><svg><use href="#book"/></svg><h3>Fan CRM</h3><p>Search fan notes, preferences and past deliveries. Jump from a profile straight into the conversation.</p></article>
-<article><svg viewBox="0 0 24 24"><path d="M4 4h16v13H9l-5 4Z M8 9h8m-8 4h4"/></svg><h3>Reply drafts</h3><p>Review the wording before you use it. Start with built-in rules or install the optional local Qwen model.</p></article>
-<article><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="17" rx="3"/><circle cx="9" cy="9" r="1.8"/><path d="m4 17 5-4 3 2 4-5 5 6"/></svg><h3>Media matching</h3><p>Match a request to your catalog. Check the fan’s saved history for repeat media across sessions, even when an earlier offer went unpaid.</p></article>
-<article><svg viewBox="0 0 24 24"><path d="M3 5v6h6m-6 0a9 9 0 1 1 2 7m4-5 3 3 5-6"/></svg><h3>Creator reviews</h3><p>Enable evaluations per fan. Correct a draft, replay the same moment and compare replies. Approve useful phrasing changes for that creator.</p></article>
+<article><svg><use href="#book"/></svg><h3>Fan CRM</h3><p>Keep notes and delivery records together for each fan. Block further deliveries when someone opts out.</p></article>
+<article><svg viewBox="0 0 24 24"><path d="M4 4h16v13H9l-5 4Z M8 9h8m-8 4h4"/></svg><h3>Reply simulator</h3><p>Try fictional conversations in a separate workspace with built-in rules or the optional local Qwen model.</p></article>
+<article><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="17" rx="3"/><circle cx="9" cy="9" r="1.8"/><path d="m4 17 5-4 3 2 4-5 5 6"/></svg><h3>Media matching</h3><p>Check a set against file IDs from every delivery you’ve recorded for the fan, including unpaid offers.</p></article>
+<article><svg viewBox="0 0 24 24"><path d="M3 5v6h6m-6 0a9 9 0 1 1 2 7m4-5 3 3 5-6"/></svg><h3>Creator reviews</h3><p>Enable evaluations per fictional fan in the simulator. Correct a draft, replay the same moment and compare replies. Approve useful phrasing changes for that creator.</p></article>
 <article><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-4-2-3 2-3-2-4 2ZM9 8h6m-6 4h4"/></svg><h3>Sales log</h3><p>After checking payment on your platform, log the confirmed sale in Botly. The entry is your record of the transaction.</p></article>
-<article><svg viewBox="0 0 24 24"><path d="M3 10 21 3l-5 18-5-7-4 3 1-5Zm5 2 8-5-5 7"/></svg><h3>Telegram alerts</h3><p>Choose where sale notifications go. Add your own Telegram bot token and chat ID to enable optional alerts.</p></article>
+<article><svg viewBox="0 0 24 24"><path d="M3 10 21 3l-5 18-5-7-4 3 1-5Zm5 2 8-5-5 7"/></svg><h3>Telegram alerts</h3><p>Get a private alert for each sale you confirm. Only the amount is shared, keeping fan details on your Mac.</p></article>
 </div></div></section>
 <section class="wrap steps" id="workflow"><div class="split">
 <div><div class="label">How it works</div><h2>You control the account. Botly keeps the context.</h2><a href="https://github.com/kayro36/botly-mac-beta#readme">Read the setup guide ↗</a></div>
 <div>
 <div class="step"><span>01</span><div><h3>Set up a local profile</h3><p>Create a manual account, add a fan and record past media deliveries. Start with fictional examples while you try the beta.</p></div></div>
-<div class="step"><span>02</span><div><h3>Review the next message</h3><p>Bring the conversation into Botly. Edit the suggested reply and check the media match. You handle the actual message and attachment on your platform.</p></div></div>
+<div class="step"><span>02</span><div><h3>Check the set before sharing</h3><p>Give each file a consistent ID. Select a fan and a set to check for overlap. Send the message and attachment on your platform.</p></div></div>
 <div class="step"><span>03</span><div><h3>Keep the record current</h3><p>Record what went out, including unpaid offers. Log a sale only when you’ve verified it. Accurate history is what lets Botly catch duplicates next time.</p></div></div>
 </div></div></section>
 <section class="wrap price" id="pricing"><div><div class="label">Pricing</div><h2>Free Mac beta</h2><p>Try the local workspace on Apple silicon with macOS 13.5 or later. The optional model requires a separate download and macOS 15 or later.</p></div>
@@ -73,10 +74,10 @@ a{color:inherit;text-decoration:none}a:hover,summary:hover{color:var(--b)}:focus
 <section class="wrap split faq" id="faq"><div><div class="label">FAQ</div><h2>Before you<br>get started.</h2></div><div>
 <details open><summary>Does Botly connect to OnlyFans?</summary><p>The beta works alongside your platform. You manage accounts manually, send messages yourself and verify payments on the original site. Botly has no live OnlyFans connection or automatic payment verification.</p></details>
 <details id="install"><summary>How do I install the Mac beta?</summary><p>Download and unzip the archive, then open Botly.app. Its dashboard opens in Chrome or your default browser. The app has an ad hoc signature and no Apple notarization. Gatekeeper may block it. Keep protections enabled and wait for a notarized release if your Mac blocks this build.</p></details>
-<details><summary>Will Botly catch every duplicate?</summary><p>Only recorded history can be checked. Use the same fan ID across sessions, include earlier unpaid deliveries and keep the record up to date. Botly cannot see messages you sent elsewhere.</p></details>
-<details><summary>Do my edits train a model?</summary><p>Corrections can become replayable evaluation cases when enabled. Approved wording rules can influence later drafts. This does not automatically retrain model weights. See the <a href="https://github.com/kayro36/botly-mac-beta/blob/main/MLX.md">local model guide</a> for the optional Qwen setup.</p></details>
+<details><summary>Will Botly catch every duplicate?</summary><p>Only recorded history can be checked. Use consistent fan aliases and file IDs across sessions, include earlier unpaid deliveries and keep the record up to date. Botly cannot see messages you sent elsewhere.</p></details>
+<details><summary>Do my edits train a model?</summary><p>In the separate simulator, corrections can become replayable evaluation cases when enabled. Approved wording rules can influence later drafts. This does not automatically retrain model weights. See the <a href="https://github.com/kayro36/botly-mac-beta/blob/main/MLX.md">local model guide</a> for the optional Qwen setup.</p></details>
 <details><summary>Where does my data go?</summary><p>The workspace is stored under your Mac user account in Library/Application Support/Botly. It is unencrypted and has no separate team login. Use fictional data for testing and keep the dashboard private. Enabling Telegram sends sale alerts to the chat you select.</p></details>
-<details><summary>How do I set up Telegram?</summary><p>Create a bot through Telegram’s BotFather. Start a conversation with the bot or add it to a chat where it can post. Enter the bot token and destination chat ID in Botly’s alert settings. Keep the token private and confirm the destination before enabling alerts.</p></details>
+<details><summary>How do I set up Telegram?</summary><p>Create a dedicated bot through Telegram’s BotFather. In Botly, open Telegram and choose Connect bot. Send the displayed code to your new bot privately, then enter its token in Botly and verify. Botly stores the token in a private file on this Mac.</p></details>
 </div></section>
 </main>
 <footer class="wrap"><a href="#home"><img src="botly.svg" alt="Botly" class="brand"></a><nav aria-label="Footer"><a href="https://github.com/kayro36/botly-mac-beta">Documentation</a><a href="https://github.com/kayro36/botly-mac-beta/releases">Releases</a><a href="inter.LICENSE.txt">Font license</a><a href="#home">Back to top ↑</a></nav></footer>
