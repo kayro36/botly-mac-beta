@@ -2,7 +2,7 @@
 
 A local workspace for trying creator conversations, testing media selection and replaying model mistakes with fictional adults.
 
-**[Download Botly 0.25.0 beta for Mac](https://github.com/kayro36/botly-mac-beta/releases/download/v0.25.0-beta.1/Botly-Mac.zip)** · [Release and checksum](https://github.com/kayro36/botly-mac-beta/releases/tag/v0.25.0-beta.1)
+**[Download Botly 0.26.0 beta for Mac](https://github.com/kayro36/botly-mac-beta/releases/download/v0.26.0-beta.1/Botly-Mac.zip)** · [Release and checksum](https://github.com/kayro36/botly-mac-beta/releases/tag/v0.26.0-beta.1)
 
 Apple Silicon · macOS 13.5 or later · Chrome or your default browser
 
@@ -12,6 +12,20 @@ This build has an ad hoc signature. It has no Apple Developer ID signature or no
 The download starts with built-in rules. For the local Qwen3.5 9B model used in the evaluation, follow the [MLX setup guide](MLX.md) on macOS 15 or later. The model requires a separate download.
 
 [Try a conversation](#try-one-conversation) · [Record in Chrome](#record-a-conversation-in-chrome) · [Try your photos](#try-your-own-test-photos) · [Coach replies](#coach-the-replies)
+
+## What changed in 0.26.0
+
+Botly opens in Fan CRM. Filter by creator, search notes and preferences, check delivery history or jump into Inbox. Use fictional test data. The Sales log shows simulated transactions.
+
+In New chat, enable evaluation for the test fan. Edit a draft and send it inside the sandbox, or select Correct under an automatic reply. Creator reviews keeps the original and the correction together. Replay a case with the Inbox engine or try direct Qwen if installed. Changed replies need a creator rating. Unchanged replies count as Same. Replaying never sends or charges.
+
+Repeated wording changes can suggest a creator-specific rule. Review the evidence before approving. Undo removes the rule. This changes future drafts without updating the model weights. Evaluation and training permissions are separate.
+
+Creator reviews → Across creators combines local counts with reports from other Macs. Reports contain counts by engine, a random key and version numbers. Share them manually. Imported counts are self-reported. Turn evaluation off in a fan profile to remove local cases. Re-export and import the updated counts to replace an earlier report on another Mac.
+
+In a rules-only media check with five sample photos, Inbox and Playground each passed 33 of 36 fictional conversations, up from 29 on 0.25. All 12 price requests returned the expected card. All 10 repeat attempts were blocked. In the three misses, a fan said “yes please” after asking the price. Botly showed the same price again and asked for explicit confirmation before attaching paid media. Those cases remain misses under the original test.
+
+Training shows all 48 fictional conversations. Two blind AI reviewers scored direct Qwen3.5 9B at 51 and 54 out of 96, Botly 0.25 at 41 and 42, and a rejected revision at 36 and 39. With Botly 9B selected, eligible manual Inbox drafts use direct Qwen with review. Automatic replies keep the previous approach. The raw scores measure conversation, before Inbox checks. There was no live sales test.
 
 ## What changed in 0.25.0
 
