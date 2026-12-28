@@ -2,12 +2,24 @@
 
 A local workspace for trying creator conversations, testing media selection and replaying model mistakes with fictional adults.
 
-**[Download Botly 0.11.0 beta for Mac](https://github.com/kayro36/botly-mac-beta/releases/download/v0.11.0-beta.1/Botly-Mac.zip)** · [Release and checksum](https://github.com/kayro36/botly-mac-beta/releases/tag/v0.11.0-beta.1)
+**[Download Botly 0.12.0 beta for Mac](https://github.com/kayro36/botly-mac-beta/releases/download/v0.12.0-beta.1/Botly-Mac.zip)** · [Release and checksum](https://github.com/kayro36/botly-mac-beta/releases/tag/v0.12.0-beta.1)
 
 Apple Silicon · macOS 13.5 or later · Chrome or your default browser
 
 **Installation limitation**  
 This build has an ad hoc signature. It has no Apple Developer ID signature or notarization. Gatekeeper can block downloaded copies. Keep macOS protections enabled. Users who require a verified installer should wait for a notarized release.
+
+## What changed in 0.12
+
+**Training → Compare replies** shows two answers to the same fictional fan. Choose either, a tie or neither. The app then reveals the sources. Your votes stay on this Mac and can be undone. Open the full comparison to inspect all 36 conversations.
+
+**9B experiment.** A new LoRA adapter trained on 261 fictional examples. One blind AI reviewer scored the direct tuned model 54/72 and the direct Qwen3.5 9B base 50/72. With Botly 0.11 chat rules, the tuned model scored 37/72 against 32/72 for the original. It won ten cases, lost five and tied 21. The tuned system repeated a retired nickname. These results are preliminary. The new adapter remains experimental and is excluded from the runtime.
+
+**Conversation fixes after scoring.** Botly drops withdrawn nicknames and old plans, distinguishes a relative’s hobby from the fan’s and recognizes corrections to upcoming events. A fan can ask for praise or end the teasing without a sales pitch. The earlier scores remain unchanged.
+
+**Media and purchases.** Free-only instructions suppress paid attachments. A change of item after a quote triggers a new confirmation. Access questions check the test history. A price mentioned in a story about shopping no longer automatically sets a budget for photos.
+
+All chats and unlocks in the app are simulations. No live platform, payment handling or automatic weight updates are enabled.
 
 ## What changed in 0.11
 
