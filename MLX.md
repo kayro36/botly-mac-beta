@@ -2,13 +2,35 @@
 
 The standalone dashboard works without Python. This optional setup enables local Qwen inference and correction training for fictional conversations. It does not require Ollama or a hosted GPU. A successful setup confirms that the model loads. It does not measure sales or enable live sending.
 
-## Requirements
+## Set up Botly 9B in one command
+
+Quit Botly. On an Apple Silicon Mac running macOS 15 or later, install the beta in Applications and have native arm64 CPython 3.12 available as `python3.12`. Allow **12 GB of free disk space** for a fresh installation. The two models total about 8.3 GB, plus Python packages. The test Mac had 24 GB of unified memory.
+
+Run this command in Terminal. If the app is somewhere else, adjust the path.
+
+```sh
+python3.12 -I -B /Applications/Botly.app/Contents/Resources/Studio/training/loop/setup.py
+```
+
+The command installs pinned Python packages from PyPI in a private virtual environment. It downloads only the listed model files from fixed Hugging Face revisions and checks their SHA-256 hashes. Botly needs the 4B base for catalog checks, coaching and other voices alongside the 9B chat model. All installed model files stay under `~/Library/Application Support/Botly/MLX`. The app bundle stays unchanged.
+
+After both models load offline, reopen Botly and select **Playground → Engine → Botly 9B** or **Settings → Use Botly 9B** for the fictional Inbox. A successful load checks model availability. It does not evaluate replies.
+
+* **Interrupted download** — Run the same command again. Completed models are verified and reused. Partial downloads resume from their last byte. A rejected file is set aside in the MLX folder.
+* **Existing files fail verification** — Setup stops before replacing an existing model or Python installation. Inspect the folder named in the message. Keep backups of any files you move aside before retrying.
+* **Check an existing installation** — Append ` --check` to the command to verify package versions and both sets of model files offline without downloading anything or loading the models.
+
+## Manual 4B setup
+
+Use the following alternative for 4B alone. You can add Botly 9B later using the command above.
+
+### Requirements
 
 * Apple Silicon, macOS 15 or later and native arm64 Python 3.12. The pinned [MLX](https://pypi.org/project/mlx/0.33.0/#files) and [MLX Metal](https://pypi.org/project/mlx-metal/0.33.0/#files) packages have compatible wheels starting at macOS 15. The tested configuration is Python 3.12.16 on macOS 27.2.1. macOS 13.5 and 14 can use the standalone dashboard.
 * The installed Botly beta. The example assumes the app is in Applications. Set `APP` to its location if installed elsewhere.
 * An internet connection for Python packages and roughly 2.3 GB of [Qwen3 4B Instruct 2507, 4-bit MLX](https://huggingface.co/mlx-community/Qwen3-4B-Instruct-2507-4bit/tree/50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b) model files. Leave extra space for packages, cache files and local candidates. No hosted GPU is required.
 
-## Install and verify
+### Install and verify
 
 Quit Botly first. Run the following in Terminal on a fresh install. The commands use the dependency versions shipped in the app and install packages in a private virtual environment. The download uses the public Hugging Face repository at a fixed commit. It requests only the model and tokenizer files. Nothing is installed inside the signed application.
 
@@ -90,9 +112,9 @@ In Training, open the decision review form. Submit a fictional case with the cor
 
 The local workspace, queue and candidates stay under `~/Library/Application Support/Botly`. They are unencrypted. Keep real messages and credentials out of this beta. To disable the add-on without losing it, quit Botly, rename the MLX folder and reopen Botly.
 
-## Optional Botly 9B installation
+## Manual addition of Botly 9B
 
-Complete the steps above first. Botly 9B runs the text model from [Qwen3.5 9B in MLX format](https://huggingface.co/mlx-community/Qwen3.5-9B-4bit/tree/8b2b98c00a6b4d291155e4890773ca8f769aee53). This additional download is about 6 GB. The script needs 7 GB free and the test Mac had 24 GB of unified memory. Botly keeps the 4B model for named catalog checks, personal coaching and other voices.
+Skip this section if you ran the one-command setup. For manual installation, complete the 4B setup first. Botly 9B runs the text model from [Qwen3.5 9B in MLX format](https://huggingface.co/mlx-community/Qwen3.5-9B-4bit/tree/8b2b98c00a6b4d291155e4890773ca8f769aee53). This additional download is about 6 GB. The script needs 7 GB free and the test Mac had 24 GB of unified memory. Botly keeps the 4B model for named catalog checks, personal coaching and other voices.
 
 Quit Botly, adjust the app path if needed, then run this in Terminal.
 

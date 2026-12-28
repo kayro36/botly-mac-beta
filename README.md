@@ -2,12 +2,22 @@
 
 A local workspace for trying creator conversations, testing media selection and replaying model mistakes with fictional adults.
 
-**[Download Botly 0.12.1 beta for Mac](https://github.com/kayro36/botly-mac-beta/releases/download/v0.12.1-beta.1/Botly-Mac.zip)** · [Release and checksum](https://github.com/kayro36/botly-mac-beta/releases/tag/v0.12.1-beta.1)
+**[Download Botly 0.13.0 beta for Mac](https://github.com/kayro36/botly-mac-beta/releases/download/v0.13.0-beta.1/Botly-Mac.zip)** · [Release and checksum](https://github.com/kayro36/botly-mac-beta/releases/tag/v0.13.0-beta.1)
 
 Apple Silicon · macOS 13.5 or later · Chrome or your default browser
 
 **Installation limitation**  
 This build has an ad hoc signature. It has no Apple Developer ID signature or notarization. Gatekeeper can block downloaded copies. Keep macOS protections enabled. Users who require a verified installer should wait for a notarized release.
+
+## What changed in 0.13.0
+
+**Chat.** Botly responds to invitations for a playful challenge or praise. It checks for limits on nicknames and rough teasing, and avoids speaking for the creator. It can use a detail from the fan’s own story and retry a reply that lacks supporting context. Unsupported claims can still slip through.
+
+**Training → Compare replies.** Switch between four blind tests. On the latest 32 fictional chats, both versions of Botly with 9B scored 26/64. Direct Qwen3.5 9B scored 42/64. Rules alone scored 8/64. One AI reviewer flagged one revised reply for inventing a preference. We kept the scores from before the repairs. A separate 48-chat prompt trial scored worse and was rejected. No model weights changed in this release.
+
+**Media history.** The beta checks for cropped copies across the same fan’s known deliveries. In a test of 12 synthetic images with 23 crops each, Botly identified 136 of 276 repeats, up from 2 in 0.12.1. It caught only 35 of 168 off-center crops. Review edited photos and fill gaps in delivery history before relying on the results. Recorded practice runs now retry a temporary Chrome capture failure up to twice.
+
+**Settings → Set up Botly 9B.** Copy the command for the installed app. Quit Botly before running it. [Model setup](https://github.com/kayro36/botly-mac-beta/blob/main/MLX.md) requires Apple Silicon, macOS 15 or newer, native Python 3.12 and 12 GB of free space. The standard download uses rules until the optional models are installed. All sales and unlocks are fictional. The app has no live account or payment connection.
 
 ## What changed in 0.12.1
 
