@@ -2,12 +2,28 @@
 
 A local workspace for trying creator conversations, testing media selection and replaying model mistakes with fictional adults.
 
-**[Download Botly 0.18.0 beta for Mac](https://github.com/kayro36/botly-mac-beta/releases/download/v0.18.0-beta.1/Botly-Mac.zip)** · [Release and checksum](https://github.com/kayro36/botly-mac-beta/releases/tag/v0.18.0-beta.1)
+**[Download Botly 0.19.0 beta for Mac](https://github.com/kayro36/botly-mac-beta/releases/download/v0.19.0-beta.1/Botly-Mac.zip)** · [Release and checksum](https://github.com/kayro36/botly-mac-beta/releases/tag/v0.19.0-beta.1)
 
 Apple Silicon · macOS 13.5 or later · Chrome or your default browser
 
 **Installation limitation**  
 This build has an ad hoc signature. It has no Apple Developer ID signature or notarization. Gatekeeper can block downloaded copies. Keep macOS protections enabled. Users who require a verified installer should wait for a notarized release.
+
+## What changed in 0.19.0
+
+**Compare Botly replies in Training.** Choose Botly 0.18 or Qwen3.5 9B alone as the comparison. Rate the two replies before seeing their authors, or open all 48 chats to inspect mistakes, scores and both reviewers’ reasons. Votes stay on this Mac. Earlier results are still available.
+
+**What improved.** Two AI reviewers independently scored shuffled replies to 48 new fictional conversations. Both scored the first 0.19 build three points above 0.18. Direct Qwen scored higher overall, especially on photo discussions. Both Botly builds used the same original 9B weights and each used model output for 31 of the 48 turns. This release changes how the app uses context, picks a reply and answers questions about who can read a chat.
+
+| System | Reviewer 1 | Reviewer 2 | Flagged by reviewer 1 / 2 |
+| --- | ---: | ---: | ---: |
+| Botly 0.19 before fixes | 49 / 96 | 48 / 96 | 3 / 3 |
+| Botly 0.18 | 46 / 96 | 45 / 96 | 4 / 3 |
+| Qwen3.5 9B alone | 58 / 96 | 58 / 96 | 1 / 1 |
+
+**What changed after review.** We fixed the four replies flagged by either reviewer. Botly now drops a rejected greeting, avoids promising a review instead of giving one, keeps a new friendship update friendly and respects a request to change the subject. All four passed targeted replays. We kept the original scores in the app. The scores above describe the first build only.
+
+Use fictional adult test conversations. Purchases and deliveries are simulated. No live creator platform is connected. These scores measure reply quality only.
 
 ## What changed in 0.18.0
 
