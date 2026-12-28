@@ -2,12 +2,33 @@
 
 A local workspace for trying creator conversations, testing media selection and replaying model mistakes with fictional adults.
 
-**[Download Botly 0.20.0 beta for Mac](https://github.com/kayro36/botly-mac-beta/releases/download/v0.20.0-beta.1/Botly-Mac.zip)** · [Release and checksum](https://github.com/kayro36/botly-mac-beta/releases/tag/v0.20.0-beta.1)
+**[Download Botly 0.21.0 beta for Mac](https://github.com/kayro36/botly-mac-beta/releases/download/v0.21.0-beta.1/Botly-Mac.zip)** · [Release and checksum](https://github.com/kayro36/botly-mac-beta/releases/tag/v0.21.0-beta.1)
 
 Apple Silicon · macOS 13.5 or later · Chrome or your default browser
 
 **Installation limitation**  
 This build has an ad hoc signature. It has no Apple Developer ID signature or notarization. Gatekeeper can block downloaded copies. Keep macOS protections enabled. Users who require a verified installer should wait for a notarized release.
+
+The download starts with built-in rules. For the local Qwen3.5 9B model used in the evaluation, follow the [MLX setup guide](MLX.md) on macOS 15 or later. The model requires a separate download.
+
+[Try a conversation](#try-one-conversation) · [Record in Chrome](#record-a-conversation-in-chrome) · [Try your photos](#try-your-own-test-photos) · [Coach replies](#coach-the-replies)
+
+## What changed in 0.21.0
+
+**Open Playground and try a conversation.** Give the fan a nickname, change it, ask for a little teasing, then retire a joke. Botly can remember a name change and drop that topic. A playful question such as “what would you whisper” can get a reply without a request for creator details. Ask about a photo to see how the assistant distinguishes interest, a price question and a request to attach it.
+
+**Check the evidence in Training.** The 48 chats labeled 0.21 compare an early build with 0.20 and direct Qwen3.5 9B. Two blind AI reviewers gave that early build 34 and 36 out of 96, compared with 35 and 38 for 0.20 and 61 and 59 for Qwen. Both reviewers flagged a reply that continued teasing after the fan said a joke hurt. We fixed that case before packaging and kept the original scores.
+
+**The 36-chat follow-up also favored direct Qwen.** On different prompts, the reviewers gave build 210 scores of 34 and 35 out of 72. Qwen scored 42 with both. Build 211 addresses missed messages and responds to requests to slow down, ask before using nicknames or avoid body comments. We used these cases to develop the fixes. Build 211 changed 12 replies, filled all four blanks and used the model for 21 of 36 replies. The rest came from rules. The replay has no new blind score.
+
+**Keep edits linked to the original.** In a separate synthetic video test, 0.21 caught all 8 exact copies and 58 of 80 edits automatically. Version 0.20 caught 55 edits. Linking all edits to their correct original covered 80 of 80 after reload. Fast motion can still slip through, and different clips with similar motion can produce false matches. Review uncertain matches in Media vault.
+
+**Review repeated mistakes.** Training → Botly Improver checks staff corrections daily while the app runs. Two distinct examples can trigger a suggestion for one creator. Review its replays, approve or dismiss it, and undo changes if needed. No model weights changed in this release.
+
+Only use fictional adult test conversations. Payments, deliveries and sales are simulated. No live creator platform is connected.
+
+<details>
+<summary>Earlier releases through 0.20.0</summary>
 
 ## What changed in 0.20.0
 
@@ -194,6 +215,8 @@ This release updates the app icon, navigation, chat bubbles and recording report
 With [the optional 9B model](MLX.md), Botly can follow a thread about everyday life, pick up a joke and use a correction in the next reply. Try “i like it when you get a little bossy” and “give me an order then”. An invitation to flirt should stay in the conversation. Only a clear request for a photo can lead to a locked attachment. A price question gets a direct answer.
 
 Typing “forget everything” cuts off earlier context for future replies. It leaves the transcript, delivery history, purchase limits and opt-outs on disk. Repeat checks now include mirrored, rotated and recompressed versions of photos. Matching is approximate.
+
+</details>
 
 ## Try one conversation
 
