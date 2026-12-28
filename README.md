@@ -2,12 +2,22 @@
 
 A local workspace for trying creator conversations, testing media selection and replaying model mistakes with fictional adults.
 
-**[Download Botly 0.12.0 beta for Mac](https://github.com/kayro36/botly-mac-beta/releases/download/v0.12.0-beta.1/Botly-Mac.zip)** · [Release and checksum](https://github.com/kayro36/botly-mac-beta/releases/tag/v0.12.0-beta.1)
+**[Download Botly 0.12.1 beta for Mac](https://github.com/kayro36/botly-mac-beta/releases/download/v0.12.1-beta.1/Botly-Mac.zip)** · [Release and checksum](https://github.com/kayro36/botly-mac-beta/releases/tag/v0.12.1-beta.1)
 
 Apple Silicon · macOS 13.5 or later · Chrome or your default browser
 
 **Installation limitation**  
 This build has an ad hoc signature. It has no Apple Developer ID signature or notarization. Gatekeeper can block downloaded copies. Keep macOS protections enabled. Users who require a verified installer should wait for a notarized release.
+
+## What changed in 0.12.1
+
+**Training → Compare replies** now opens on a second blind evaluation. Switch between 24 fresh chats and the original 36. Local votes stay separate. You can inspect the original failures after the fixes.
+
+The first gain did not repeat. In the fresh round, one AI reviewer gave Qwen3.5 9B 27/48 and the tuned model 25/48. With Botly 0.12.0 chat rules, the original model scored 20/48 and the experimental adapter scored 18/48. The app with base weights beat direct Qwen on 2 conversations, lost 8 and tied 14. These are small fictional tests. Compare the four setups within each round.
+
+**Privacy and identity.** This patch responds to a request for secrecy without inviting personal details, answers indirect questions about who is typing, and makes clear when it cannot confirm the creator has read a message. These three fixes came after the evaluation. The scores still show the failures.
+
+The experimental adapter remains separate. The download starts with local rules and supports optional model installation. All orders, chats and payments in Botly are simulated.
 
 ## What changed in 0.12
 
