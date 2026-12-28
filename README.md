@@ -15,6 +15,8 @@ The download starts with built-in rules. For the local Qwen3.5 9B model used in 
 
 ## What changed in 0.23.0
 
+**Final download check.** After packaging, two AI reviewers independently scored 24 more fictional chats. Each gave the actual download 11 out of 48. Direct Qwen3.5 9B scored 27 and 25. The app used model replies on 11 turns and rules on six. Seven turns received no reply. Five of those went to review for missing creator facts and two were treated as declines. Both reviewers gave 17 replies zero. Neither flagged a risk in this small sample. The beta needs more work on ordinary conversation. It has no verified sales performance.
+
 **Keep the conversation on track.** A fan can ask to keep flirting without couple language, rule out a specific title or ask to leave a subject alone. Botly distinguishes talking about punctuation from a request to stop. It also handles more questions about a fan’s own story without requesting private creator facts. These checks cover specific English phrasing and can still miss context.
 
 **Protect photo history.** The Inbox now checks a trusted single-photo ID and the associated file when someone uploads a renamed or resized version of a known edit. The check survived restart and a returning fan’s new session for both paid and pending locks, without giving access to an unpaid item. It needs an unambiguous mapping and a stable creator and fan identity. Unknown edits can still slip through. For video edits use **Same footage as** in Media vault.
